@@ -1,5 +1,5 @@
-// Page Navigation
-function showPage(pageId) {
+// Page Navigation — internal (DOM only, no URL change)
+function showPageInternal(pageId) {
     document.querySelectorAll('.page').forEach(page => {
         page.classList.remove('active');
     });
@@ -24,7 +24,37 @@ function showPage(pageId) {
         menu.classList.remove('active');
         hamburger.classList.remove('active');
     }
+
+    // Keep canonical URL in sync
+    const canonical = document.getElementById('canonical-url');
+    if (canonical) {
+        const path = pageId === 'home' ? '/' : '/' + pageId;
+        canonical.setAttribute('href', 'https://www.mojomundi.com' + path);
+    }
 }
+
+// Page Navigation — public (updates URL + DOM)
+function showPage(pageId) {
+    const path = pageId === 'home' ? '/' : '/' + pageId;
+    history.pushState({ page: pageId }, '', path);
+    showPageInternal(pageId);
+}
+
+// Handle browser back / forward
+window.addEventListener('popstate', function(e) {
+    const pageId = (e.state && e.state.page) ? e.state.page : 'home';
+    showPageInternal(pageId);
+});
+
+// Boot: read URL path and show the correct page on first load
+document.addEventListener('DOMContentLoaded', function() {
+    const validPages = ['home', 'journey', 'offerings', 'retreats', 'book', 'contact'];
+    const raw = window.location.pathname.replace(/^\//, '').replace(/\/$/, '');
+    const pageId = validPages.includes(raw) ? raw : 'home';
+    // Replace the initial history entry so back/forward works correctly
+    history.replaceState({ page: pageId }, '', window.location.pathname);
+    showPageInternal(pageId);
+});
 
 // Mobile Menu Toggle
 function toggleMenu() {
@@ -233,9 +263,7 @@ function initRevealObserver() {
 
 document.addEventListener('DOMContentLoaded', function() {
     initRevealObserver();
-    // Set home as active nav item on load
-    var homeLink = document.querySelector('nav ul a[onclick*="home"]');
-    if (homeLink) homeLink.classList.add('nav-active');
+    // Nav active state is handled by the boot handler above (showPageInternal)
 });
 
 // FAQ Accordion
