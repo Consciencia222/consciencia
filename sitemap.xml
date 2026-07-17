@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.mojomundi.com/</loc>
+    <loc>https://mojomundi.com/</loc>
     <priority>1.0</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.mojomundi.com/journey</loc>
+    <loc>https://mojomundi.com/journey</loc>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.mojomundi.com/offerings</loc>
+    <loc>https://mojomundi.com/offerings</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.mojomundi.com/retreats</loc>
+    <loc>https://mojomundi.com/retreats</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.mojomundi.com/book</loc>
+    <loc>https://mojomundi.com/book</loc>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.mojomundi.com/contact</loc>
+    <loc>https://mojomundi.com/contact</loc>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>

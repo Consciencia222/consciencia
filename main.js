@@ -29,7 +29,7 @@ function showPageInternal(pageId) {
     const canonical = document.getElementById('canonical-url');
     if (canonical) {
         const path = pageId === 'home' ? '/' : '/' + pageId;
-        canonical.setAttribute('href', 'https://www.mojomundi.com' + path);
+        canonical.setAttribute('href', 'https://mojomundi.com' + path);
     }
 }
 

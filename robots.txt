@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.mojomundi.com/sitemap.xml
+Sitemap: https://mojomundi.com/sitemap.xml
