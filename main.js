@@ -25,12 +25,9 @@ function showPageInternal(pageId) {
         hamburger.classList.remove('active');
     }
 
-    // Keep canonical URL in sync
-    const canonical = document.getElementById('canonical-url');
-    if (canonical) {
-        const path = pageId === 'home' ? '/' : '/' + pageId;
-        canonical.setAttribute('href', 'https://mojomundi.com' + path);
-    }
+    // Canonical stays pinned to the homepage on purpose: the whole site is
+    // a single page of content, so every route consolidates to
+    // mojomundi.com/ for SEO (avoids Google seeing duplicate pages).
 }
 
 // Page Navigation — public (updates URL + DOM)
