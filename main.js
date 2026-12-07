@@ -281,3 +281,12 @@ function toggleFaq(btn) {
         answer.style.maxHeight = answer.scrollHeight + 'px';
     }
 }
+
+// Jump to an offer card on the Offerings page
+function goToOffer(id) {
+    showPage('offerings');
+    setTimeout(function() {
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+}
