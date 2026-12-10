@@ -1736,11 +1736,14 @@
 }
 .offering-card-name {
     font-family: var(--font-serif);
-    font-size: var(--fs-card);
+    font-size: clamp(1.5rem, 1.35rem + 0.65vw, 1.875rem); /* 24px to 30px */
     font-weight: 400;
     color: var(--ink);
     margin-bottom: 0.8rem;
     line-height: 1.2;
+}
+.method-box .offering-card-name {
+    font-size: var(--fs-card);
 }
 .offering-card-tagline {
     font-family: var(--font-serif);
