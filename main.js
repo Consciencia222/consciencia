@@ -192,9 +192,12 @@ function handleContactSubmit(event) {
 var lightboxImages = [];
 var lightboxIndex = 0;
 
-function openLightbox(src) {
-    lightboxImages = Array.from(document.querySelectorAll('.ibiza-gallery img')).map(function(img) { return img.src; });
-    lightboxIndex = lightboxImages.indexOf(src);
+function openLightbox(el) {
+    // Only cycle through the photos in the gallery that was clicked
+    var gallery = el.closest('[data-gallery]') || el.closest('.ibiza-gallery');
+    var imgs = Array.from(gallery.querySelectorAll('img'));
+    lightboxImages = imgs.map(function(img) { return img.src; });
+    lightboxIndex = imgs.indexOf(el);
     if (lightboxIndex === -1) lightboxIndex = 0;
     showLightboxImage();
     document.getElementById('lightbox').style.display = 'flex';

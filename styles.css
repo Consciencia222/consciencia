@@ -622,6 +622,33 @@
             display: block;
         }
 
+        .book-gallery {
+            background: var(--paper);
+            padding: 0 0 7rem;
+        }
+        @media (max-width: 768px) {
+            .book-gallery { padding-bottom: 3.5rem; }
+        }
+
+        /* Feminine Shift gallery: whole photo always visible, grouped by shape.
+           Column counts divide each group exactly (30 / 14 / 9), so every row is full. */
+        .ibiza-gallery.book-gallery-portrait  { grid-template-columns: repeat(6, 1fr); }
+        .ibiza-gallery.book-gallery-landscape { grid-template-columns: repeat(7, 1fr); margin-top: 0.75rem; }
+        .ibiza-gallery.book-gallery-event     { grid-template-columns: repeat(9, 1fr); margin-top: 0.75rem; }
+        .book-gallery-grid img {
+            height: auto;
+            object-fit: contain;
+            background: var(--mist);
+        }
+        .book-gallery-portrait img  { aspect-ratio: 3 / 4; }
+        .book-gallery-landscape img { aspect-ratio: 16 / 10; }
+        .book-gallery-event img     { aspect-ratio: 2 / 3; }
+        @media (max-width: 900px) {
+            .ibiza-gallery.book-gallery-portrait  { grid-template-columns: repeat(3, 1fr); }
+            .ibiza-gallery.book-gallery-landscape { grid-template-columns: repeat(2, 1fr); }
+            .ibiza-gallery.book-gallery-event     { grid-template-columns: repeat(3, 1fr); }
+        }
+
         .ibiza-gallery img:hover {
             opacity: 0.85;
         }
@@ -1736,11 +1763,14 @@
 }
 .offering-card-name {
     font-family: var(--font-serif);
-    font-size: var(--fs-card);
+    font-size: clamp(1.5rem, 1.35rem + 0.65vw, 1.875rem); /* 24px to 30px */
     font-weight: 400;
     color: var(--ink);
     margin-bottom: 0.8rem;
     line-height: 1.2;
+}
+.method-box .offering-card-name {
+    font-size: var(--fs-card);
 }
 .offering-card-tagline {
     font-family: var(--font-serif);
