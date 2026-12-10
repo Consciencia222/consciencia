@@ -2892,3 +2892,63 @@ a.btn-secondary[href*="bookwhen.com"]:hover::after {
         min-height: 240px;
     }
 }
+
+/* ============================================
+   JOURNEY HERO: intro text under the title,
+   laid out like the home page hero
+   ============================================ */
+.journey-hero-title {
+    margin-bottom: 2rem;
+}
+.journey-hero-body {
+    font-size: var(--body-size);
+    line-height: var(--body-line-height);
+    color: var(--ink);
+    margin-bottom: 0;
+    max-width: 480px;
+}
+
+/* ============================================
+   JOURNEY HERO: portrait sized like the home page hero photo
+   ============================================ */
+.journey-hero-portrait {
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 4rem 3rem 1rem;
+}
+.journey-hero-portrait img {
+    width: 100%;
+    max-width: 520px;
+    height: min(72vh, 640px);
+    min-height: 420px;
+    object-fit: cover;
+    object-position: center top;
+}
+@media (max-width: 900px) {
+    .journey-hero-portrait {
+        padding: 0 1.5rem 3rem;
+    }
+    .journey-hero-portrait img {
+        max-width: 480px;
+        height: min(60vw, 380px);
+        min-height: 240px;
+    }
+}
+
+/* ============================================
+   JOURNEY HERO: text left-aligned like the home page hero
+   ============================================ */
+.journey-hero-text {
+    padding: 6rem 3rem 6rem 4rem;
+    text-align: left;
+    align-items: flex-start;
+}
+@media (max-width: 900px) {
+    .journey-hero-text {
+        padding: 3.5rem 1.5rem 2.5rem;
+        text-align: left;
+        align-items: flex-start;
+    }
+}
