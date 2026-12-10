@@ -2952,3 +2952,23 @@ a.btn-secondary[href*="bookwhen.com"]:hover::after {
         align-items: flex-start;
     }
 }
+
+/* ============================================
+   JOURNEY HERO: text and photo grouped together
+   and centred as a pair on wider screens
+   ============================================ */
+@media (min-width: 901px) {
+    .journey-hero-inner {
+        grid-template-columns: minmax(0, 480px) minmax(0, 520px);
+        justify-content: center;
+        column-gap: clamp(2.5rem, 5vw, 5rem);
+        padding: 0 2rem;
+        box-sizing: border-box;
+    }
+    .journey-hero-text {
+        padding: 6rem 0;
+    }
+    .journey-hero-portrait {
+        padding: 3rem 0;
+    }
+}
