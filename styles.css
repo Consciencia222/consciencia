@@ -622,6 +622,14 @@
             display: block;
         }
 
+        .book-gallery {
+            background: var(--paper);
+            padding: 0 0 7rem;
+        }
+        @media (max-width: 768px) {
+            .book-gallery { padding-bottom: 3.5rem; }
+        }
+
         .ibiza-gallery img:hover {
             opacity: 0.85;
         }
