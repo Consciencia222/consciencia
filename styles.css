@@ -631,9 +631,9 @@
         }
 
         /* Feminine Shift gallery: whole photo always visible, grouped by shape.
-           Column counts divide each group exactly (30 / 12 / 9), so every row is full. */
+           Column counts divide each group exactly (30 / 14 / 9), so every row is full. */
         .ibiza-gallery.book-gallery-portrait  { grid-template-columns: repeat(6, 1fr); }
-        .ibiza-gallery.book-gallery-landscape { grid-template-columns: repeat(4, 1fr); margin-top: 0.75rem; }
+        .ibiza-gallery.book-gallery-landscape { grid-template-columns: repeat(7, 1fr); margin-top: 0.75rem; }
         .ibiza-gallery.book-gallery-event     { grid-template-columns: repeat(9, 1fr); margin-top: 0.75rem; }
         .book-gallery-grid img {
             height: auto;
