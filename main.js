@@ -194,7 +194,7 @@ var lightboxIndex = 0;
 
 function openLightbox(el) {
     // Only cycle through the photos in the gallery that was clicked
-    var gallery = el.closest('.ibiza-gallery');
+    var gallery = el.closest('[data-gallery]') || el.closest('.ibiza-gallery');
     var imgs = Array.from(gallery.querySelectorAll('img'));
     lightboxImages = imgs.map(function(img) { return img.src; });
     lightboxIndex = imgs.indexOf(el);

@@ -630,6 +630,19 @@
             .book-gallery { padding-bottom: 3.5rem; }
         }
 
+        /* Feminine Shift gallery: whole photo always visible, grouped by shape */
+        .book-gallery-landscape { margin-top: 0.75rem; grid-template-columns: repeat(3, 1fr); }
+        .book-gallery-grid img {
+            height: auto;
+            object-fit: contain;
+            background: var(--mist);
+        }
+        .book-gallery-portrait img { aspect-ratio: 3 / 4; }
+        .book-gallery-landscape img { aspect-ratio: 16 / 10; }
+        @media (max-width: 600px) {
+            .ibiza-gallery.book-gallery-landscape { grid-template-columns: 1fr; }
+        }
+
         .ibiza-gallery img:hover {
             opacity: 0.85;
         }
