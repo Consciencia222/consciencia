@@ -32,7 +32,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -40,7 +41,7 @@
 <nav>
     <div class="nav-wrap">
         <a href="#" class="logo" onclick="showPage('home')">
-            <img src="images/mojomundi-logo.jpg" alt="MOJOMUNDI logo" class="spiral">
+            <img src="images/mojomundi-logo-grape.jpg" alt="MOJOMUNDI logo" class="spiral">
             <span>MOJOMUNDI</span>
         </a>
         <div class="hamburger" onclick="toggleMenu()">
@@ -83,21 +84,21 @@
     <!-- CREDENTIALS -->
     <section class="bg-cream">
         <div class="wrap">
-            <h2 class="section-title">Bridging Policy, Power and Peace</h2>
+            <h2 class="section-title">Bridging policy, power and peace</h2>
             <div class="credentials-grid reveal">
                 <div class="credential-panel">
                     <img src="images/brussels_un_image.jpeg" alt="Joanna Sullivan moderating a panel at the CLEP Awards 2022">
-                    <h3>30 Years Leading Change</h3>
-                    <p>Helping guide sustainability policies through powerful advocacy, effective communication, creative campaigns and leadership coalitions, so climate and nature could thrive.</p>
+                    <h3>30 years leading change</h3>
+                    <p>Helping guide sustainability policies through powerful advocacy, effective communication, creative campaigns and leadership coalitions, so climate and nature can thrive.</p>
                 </div>
                 <div class="credential-panel">
                     <img src="images/sacred_site_img.jpeg" alt="Joanna Sullivan sitting at a sacred site in India">
-                    <h3>A Decision to Learn More</h3>
+                    <h3>A decision to learn more</h3>
                     <p>Exploring Indigenous wisdom and learning somatic practices in a decade of travel to sacred corners of the world, ending by qualifying as a shamanic kundalini yoga teacher in Ireland.</p>
                 </div>
                 <div class="credential-panel">
                     <img src="images/teaching_image.jpeg" alt="Joanna Sullivan guiding a healing ceremony">
-                    <h3>Guiding Your Transformation</h3>
+                    <h3>Guiding your transformation</h3>
                     <p>Creating space to help you journey within and find new resources of calm, clarity and courage through <a href="/offerings#life-leadership-reset" class="plain-link" onclick="goToOffer('life-leadership-reset'); return false;">Life Leadership Coaching</a> and <a href="/offerings#somatic-integration" class="plain-link" onclick="goToOffer('somatic-integration'); return false;">The Elemental Reset</a>.</p>
                 </div>
             </div>
@@ -113,17 +114,17 @@
             <h2 class="section-title">If you feel it's time to discover your full potential, this work is for you</h2>
             <div class="audience-items">
                 <div class="audience-item reveal">
-                    <h3>Seeking Vitality</h3>
+                    <h3>Seeking vitality</h3>
                     <p>You feel overloaded with information, overwhelmed with emotion, confused or conflicted. Discover how it feels to truly relax and remember your inner strength.</p>
                     <a href="/offerings#somatic-integration" class="explore-link" onclick="goToOffer('somatic-integration'); return false;">Explore The Elemental Reset</a>
                 </div>
                 <div class="audience-item reveal">
-                    <h3>Leaders in Transition</h3>
+                    <h3>Leaders in transition</h3>
                     <p>You've led organisations, teams or communities, and are now at a crossroads. You're ready to make a change and lead yourself from grounded calm and bold courage towards the future you deserve.</p>
                     <a href="/offerings#life-leadership-reset" class="explore-link" onclick="goToOffer('life-leadership-reset'); return false;">Explore The Life Leadership Reset</a>
                 </div>
                 <div class="audience-item reveal">
-                    <h3>Women in Evolution</h3>
+                    <h3>Women in evolution</h3>
                     <p>You've created and contributed non-stop and suddenly want to reclaim your essence. Something essential is calling you to make the shift towards a more meaningful future.</p>
                     <a href="/offerings#somatic-integration" class="explore-link" onclick="goToOffer('somatic-integration'); return false;">Explore The Elemental Reset</a>
                 </div>
@@ -134,7 +135,7 @@
     <!-- PILLARS -->
     <section>
         <div class="wrap">
-            <h2 class="section-title">An Integrated Approach</h2>
+            <h2 class="section-title">An integrated approach</h2>
             <div class="pillars">
                 <div class="pillar reveal">
                     <h3><a href="/offerings#somatic-integration" class="plain-link" onclick="goToOffer('somatic-integration'); return false;">The Elemental Reset</a></h3>
@@ -158,8 +159,8 @@
     <!-- WHAT'S ON -->
     <section id="whats-on" class="newsletter-section">
         <div class="wrap" style="text-align: center;">
-            <h2 class="section-title">What's On</h2>
-            <p class="whats-on-intro" style="max-width: 600px; margin: 0 auto 2.5rem; font-size: 1.05rem; opacity: 0.8;">Through this booking platform you can jump straight to book a somatic kundalini class or a life path workshop. All new events are posted here. If you prefer a private session, please get in contact by email via the <a href="/contact" class="plain-link" onclick="showPage('contact'); return false;">contact page</a>.</p>
+            <h2 class="section-title">What's on</h2>
+            <p class="whats-on-intro" style="max-width: 600px; margin: 0 auto 2.5rem;">Through this booking platform you can jump straight to book a somatic kundalini class or a life path workshop. All new events are posted here. If you prefer a private session, please get in contact by email via the <a href="/contact" class="plain-link" onclick="showPage('contact'); return false;">contact page</a>.</p>
             <iframe src="https://bookwhen.com/inconsciousmovement/iframe" title="What's On: Bookwhen schedule" frameborder="0" scrolling="yes" seamless="seamless" loading="lazy" style="display:block;border:none;width:100%;height:225px;"></iframe>
         </div>
     </section>
@@ -167,77 +168,8 @@
     <!-- FAQ -->
     <section class="bg-cream">
         <div class="wrap">
-            <h2 class="section-title">Frequently Asked Questions</h2>
+            <h2 class="section-title">Frequently asked questions</h2>
             <div class="faq-accordion">
-
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        <span>What is shamanic kundalini yoga?</span>
-                        <span class="faq-icon" aria-hidden="true"></span>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p>Shamanic kundalini yoga blends ancient kundalini practices with shamanic wisdom. It combines breathwork, movement, meditation and energy work to activate your life force, release what no longer serves and reconnect you to your deepest self. Unlike traditional kundalini yoga, shamanic kundalini integrates ceremony, sound healing and elemental practices.</p>
-                            <p style="margin-top: 1rem; font-weight: 500;">Shamanic kundalini yoga is a combination of breath, movement and rest:</p>
-                            <p style="margin-left: 1.5rem; margin-top: 0.5rem;">
-                                • <strong>BREATH</strong> to regulate the nervous system<br>
-                                • <strong>MOVEMENT</strong> so the body remembers<br>
-                                • <strong>REST</strong> to integrate
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        <span>What are the benefits of shamanic kundalini yoga?</span>
-                        <span class="faq-icon" aria-hidden="true"></span>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p>Shamanic kundalini yoga helps you:</p>
-                            <p style="margin-left: 1.5rem; margin-top: 0.5rem;">
-                                • Support your nervous system to settle<br>
-                                • Build habits of calm and resilience<br>
-                                • Help the body feel calm and safe
-                            </p>
-                            <p style="margin-top: 1rem;">This is <strong>powerful, embodied soul work.</strong> If your soul is craving warmth, rhythm, truth, if your body needs a full-body release and reset, if your mind is craving clarity, this practice is for you.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        <span>What do we learn in shamanic kundalini yoga?</span>
-                        <span class="faq-icon" aria-hidden="true"></span>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p style="font-weight: 500; margin-bottom: 1rem;">We take a journey within to a place of remembering and peacefulness, where calm, clarity and courage become embodied in a new lightness of being.</p>
-                            <p>We relearn ancient wisdom for the modern era:</p>
-                            <p style="margin-left: 1.5rem; margin-top: 0.5rem;">
-                                • Rising power of kundalini energy<br>
-                                • Alchemy of breath, frequency and embodiment<br>
-                                • Deep roots of ethics and integrity<br>
-                                • Anchoring within the medicine wheel<br>
-                                • Shamanism as a living reality
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        <span>Why does this matter now?</span>
-                        <span class="faq-icon" aria-hidden="true"></span>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p style="font-weight: 500;">People feel misaligned with the state of the world, overwhelmed or overstimulated, and need a safe space to just be.</p>
-                            <p style="margin-top: 1rem;">Shamanic kundalini yoga and breathwork offer soul rest, a chance to regulate, remember, and recalibrate. This practice strengthens the pathways that will carry us through.</p>
-                        </div>
-                    </div>
-                </div>
 
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
@@ -262,12 +194,92 @@
                             <p>MO is for movement and JO for Joanna. MOJO is the spark that fires up your power, potential and passion. MUNDI is Latin for the world, grounding us, keeping us safe, filling us with peaceful opportunity.</p>
                             <p style="margin-top: 1rem;">MOJO is your signature vibration. MOJOMUNDI is an invitation to find and maintain your spark.</p>
                             <p style="margin-top: 1rem;">Inner peace for world peace begins within every body.</p>
-                            <p style="margin-top: 1rem;">We create safe spaces where confidentiality is fully respected, physical and psychological safety are paramount, and joy is our underlying philosophy.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>What are the ethics of MOJOMUNDI?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>We create safe spaces where confidentiality is fully respected, physical and psychological safety are paramount, and joy is our underlying philosophy.</p>
                             <p style="margin-top: 1rem;">Our values are universal. We practice free expression, non-judgement and self determination. Kindness, care and compassion are our embodied mantras.</p>
                             <p style="margin-top: 1rem;">We commit to continuous professional development to provide a fully transformative experience, equipping you to practice safely at home and share your learnings with family and friends.</p>
                             <p style="margin-top: 1rem;">Our aim is to spread ripples of hope and joy, by sharing methods for deepening resilience and rest and techniques for calm, clarity and courage. We operate strictly within our scope of practice and provide referrals to qualified specialists when your needs exceed our expertise.</p>
                             <p style="margin-top: 1rem;">MOJOMUNDI is a community of likeminded leaders, people who believe we have more in common than that which divides us, who strive to build a world of peace and love, who embody high vibrations, vitality and verve.</p>
                             <p style="margin-top: 1rem;">We adhere to the Yoga Pros, formerly Yoga Alliance Professionals, Code of Practice. We hold ourselves accountable to our community and welcome open dialogue should our actions ever fall short of these principles.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>What is shamanic kundalini yoga?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Shamanic kundalini yoga blends ancient kundalini practices with shamanic wisdom. It combines breathwork, movement, meditation and energy work to activate your life force, release what no longer serves and reconnect you to your deepest self. Unlike traditional kundalini yoga, shamanic kundalini integrates ceremony, sound healing and elemental practices.</p>
+                            <p style="margin-top: 1rem; font-weight: 500;">Shamanic kundalini yoga is a combination of breath, movement and rest:</p>
+                            <p style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <span class="list-dot" aria-hidden="true"></span><strong>BREATH</strong> to regulate the nervous system<br>
+                                <span class="list-dot" aria-hidden="true"></span><strong>MOVEMENT</strong> so the body remembers<br>
+                                <span class="list-dot" aria-hidden="true"></span><strong>REST</strong> to integrate
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>What are the benefits of shamanic kundalini yoga?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Shamanic kundalini yoga helps you:</p>
+                            <p style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <span class="list-dot" aria-hidden="true"></span>Support your nervous system to settle<br>
+                                <span class="list-dot" aria-hidden="true"></span>Build habits of calm and resilience<br>
+                                <span class="list-dot" aria-hidden="true"></span>Help the body feel calm and safe
+                            </p>
+                            <p style="margin-top: 1rem;">This is <strong>powerful, embodied soul work.</strong> If your soul is craving warmth, rhythm, truth, if your body needs a full-body release and reset, if your mind is craving clarity, this practice is for you.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>What do we learn in shamanic kundalini yoga?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p style="font-weight: 500; margin-bottom: 1rem;">We take a journey within to a place of remembering and peacefulness, where calm, clarity and courage become embodied in a new lightness of being.</p>
+                            <p>We relearn ancient wisdom for the modern era:</p>
+                            <p style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <span class="list-dot" aria-hidden="true"></span>Rising power of kundalini energy<br>
+                                <span class="list-dot" aria-hidden="true"></span>Alchemy of breath, frequency and embodiment<br>
+                                <span class="list-dot" aria-hidden="true"></span>Deep roots of ethics and integrity<br>
+                                <span class="list-dot" aria-hidden="true"></span>Anchoring within the medicine wheel<br>
+                                <span class="list-dot" aria-hidden="true"></span>Shamanism as a living reality
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Why does this matter now?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p style="font-weight: 500;">People feel misaligned with the state of the world, overwhelmed or overstimulated, and need a safe space to just be.</p>
+                            <p style="margin-top: 1rem;">Shamanic kundalini yoga and breathwork offer soul rest, a chance to regulate, remember, and recalibrate. This practice strengthens the pathways that will carry us through.</p>
                         </div>
                     </div>
                 </div>
@@ -347,11 +359,11 @@
     <!-- TESTIMONIALS — pull-quote on deep earth -->
     <section class="testimonials-section">
         <div class="wrap">
-            <span class="testimonials-heading">What People Say</span>
+            <span class="testimonials-heading">What people say</span>
             <div class="testimonials-stack">
                 <div class="testimonial-pullquote reveal">
                     <blockquote>Joanna, you are truly gifted. Your voice, the ways in which you combine the spiritual and physical, the atmosphere you create, ALL of it is just magical.</blockquote>
-                    <p class="testimonial-attribution">Sandra Melone, Peacebuilding and Conflict Transformation Practitioner, Brussels</p>
+                    <p class="testimonial-attribution">Sandra</p>
                 </div>
                 <div class="testimonial-pullquote reveal">
                     <blockquote>Thank you, my daughter and I felt safe and guided on a journey of connection.</blockquote>
@@ -388,7 +400,7 @@
     <section class="journey-intro">
         <div class="wrap">
             <div class="journey-prose reveal">
-                <p>Twenty years ago I founded Conscience Consulting, Brussels' first sustainability agency and today I'm offering life and leadership coaching and somatic integration to those in need because we cannot create the world we long for while depleted. Change requires us to change.</p>
+                <p>Twenty years ago I founded Conscience Consulting, Brussels' first sustainability agency and today I'm offering life and leadership coaching and somatic practice to those in need because we cannot create the world we long for while depleted. Change requires us to change.</p>
             </div>
         </div>
     </section>
@@ -414,7 +426,7 @@
     <section class="journey-chapter">
         <div class="wrap">
             <div class="journey-story">
-                <h2 class="journey-chapter-h2 reveal">The Journey</h2>
+                <h2 class="journey-chapter-h2 reveal">The journey</h2>
                 <p class="reveal" style="transition-delay:0.12s;">This desire to explore led me on a decade-long journey to the sacred sites of East and West: India and Egypt, Peru and Mexico, China and Japan and more. I studied Indigenous wisdom and somatic practices, discovering how to reconnect mind and body.</p>
                 <p class="reveal" style="transition-delay:0.18s;">I now realise that a huge impediment to progress lies in people's disconnection from themselves, from each other and from nature. Without inner peace, how can we strive for world peace?</p>
                 <div class="journey-story-image reveal" style="transition-delay:0.24s;">
@@ -440,8 +452,8 @@
         <div class="wrap">
             <div class="testimonials-stack reveal">
                 <div class="testimonial-pullquote">
-                    <blockquote>I feel so relaxed and energised after a class with Jo. Her voice is hypnotic, her positive energy is uplifting and the combination of breath work and energetic movements leaves you floating. Near the end of the class she gently guides you into a beautiful relaxation session where your mind and body drifts off to a calm space. She really is a natural!</blockquote>
-                    <p class="testimonial-attribution">Sue Townsend, Garden Designer, Suffolk</p>
+                    <blockquote>Joanna: you are truly gifted. Born to be a Kundalini Goddess. Your voice, inner and physical; the ways in which you combine the spiritual and physical; how clearly and simply you explain the breaths and movements; the music you choose; the atmosphere you create; the beauty with which you surround us; the care you give; the time spent on each position… ALL of it is just magical. Thank you so much. I feel so relaxed and centered at the same time. Can't wait to learn from and experience more with you.</blockquote>
+                    <p class="testimonial-attribution">Sandra Melone, Peacebuilding and Conflict Transformation Practitioner, Brussels</p>
                 </div>
             </div>
         </div>
@@ -483,7 +495,7 @@
     <!-- COLLECTION HEADER -->
     <section class="offerings-collection-header">
         <div class="wrap">
-            <h2 class="section-title reveal">How We Might Work Together</h2>
+            <h2 class="section-title reveal">How we might work together</h2>
         </div>
     </section>
 
@@ -494,7 +506,7 @@
                 <h3 class="offering-card-name">The Elemental Reset</h3>
                 <p class="offering-card-tagline">Reconnect with your body, awaken your intuition and rebalance your energetic power.</p>
                 <div class="offering-card-meta">
-                    <p>This transformative practice brings you back into physical and energetic alignment. Through shamanic kundalini yoga, breathwork, rhythmic movement and guided meditation within a high-vibrational sound immersion, you will release stagnant tension and return to a grounded state of vitality, clarity and calm.</p>
+                    <p>This transformative practice brings you back into physical and energetic alignment. Through shamanic kundalini yoga, breathwork, rhythmic movement and guided meditation, you will release stagnant tension and return to a grounded state of vitality, clarity and calm.</p>
                     <p><span class="offering-meta-label">Well suited to</span>nervous system regulation, emotional release, energetic alignment and reconnecting with your intuition.</p>
                     <p><span class="offering-meta-label">Format</span>private 1:1 or small group · online or in person</p>
                 </div>
@@ -517,8 +529,8 @@
                     <p class="testimonial-attribution">Carole Frampton, Peacebuilder and Sound Therapist, Geneva</p>
                 </div>
                 <div class="testimonial-pullquote">
-                    <blockquote>Joanna: you are truly gifted. Born to be a Kundalini Goddess. Your voice, inner and physical; the ways in which you combine the spiritual and physical; how clearly and simply you explain the breaths and movements; the music you choose; the atmosphere you create; the beauty with which you surround us; the care you give; the time spent on each position… ALL of it is just magical. Thank you so much. I feel so relaxed and centered at the same time. Can't wait to learn from and experience more with you.</blockquote>
-                    <p class="testimonial-attribution">Sandra Melone, Peacebuilding and Conflict Transformation Practitioner, Brussels</p>
+                    <blockquote>I feel so relaxed and energised after a class with Jo. Her voice is hypnotic, her positive energy is uplifting and the combination of breath work and energetic movements leaves you floating. Near the end of the class she gently guides you into a beautiful relaxation session where your mind and body drifts off to a calm space.</blockquote>
+                    <p class="testimonial-attribution">Sue Townsend, Garden Designer, Suffolk</p>
                 </div>
             </div>
         </div>
@@ -560,12 +572,12 @@
         <div class="wrap">
             <div class="testimonials-stack reveal">
                 <div class="testimonial-pullquote">
-                    <blockquote>Jo Sullivan is an inspiring agent of change… I have personally enjoyed our conversations where she has challenged me to think bigger and more boldly.</blockquote>
-                    <p class="testimonial-attribution">Mustan Lalani, then Global Director Public Affairs, Tetra Pak</p>
+                    <blockquote>Jo is an inspiring agent of change… I personally enjoyed our conversations where she challenged me to think bigger and more boldly.</blockquote>
+                    <p class="testimonial-attribution">Mustan Lalani, Corporate Global Sustainability</p>
                 </div>
                 <div class="testimonial-pullquote">
                     <blockquote>Jo is a wonderful guide in discovering your potential for improvement!</blockquote>
-                    <p class="testimonial-attribution">Professor Dr Maja Göpel, then Director, Future Justice, World Future Council</p>
+                    <p class="testimonial-attribution">Professor Dr Maja Göpel, Political Economist</p>
                 </div>
             </div>
         </div>
@@ -578,7 +590,7 @@
                 <h3 class="offering-card-name">Transformation Retreats</h3>
                 <p class="offering-card-tagline">Step away to come home to yourself.</p>
                 <div class="offering-card-meta">
-                    <p><span class="offering-meta-label">Who it's for</span>Those ready for immersive, multi-day transformation in sacred locations.</p>
+                    <p><span class="offering-meta-label">Who it's for</span>Those ready for immersive, half-day, single-day or multi-day transformation in beautiful locations.</p>
                     <p><span class="offering-meta-label">What it includes</span>Deep relaxation, soul rest and energetic reset in intimate curated settings surrounded by beautiful nature.</p>
                 </div>
                 <div class="offering-card-cta">
@@ -631,7 +643,7 @@
         <div class="retreats-ibiza-inner">
 
             <span class="hero-eyebrow reveal">October 2027 · 5 Days</span>
-            <h2 class="section-title reveal" style="text-align:left; margin-left:0; transition-delay:0.12s;">Ibiza: Reclaiming the Divine Feminine</h2>
+            <h2 class="section-title reveal" style="text-align:left; margin-left:0; transition-delay:0.12s;">Ibiza: reclaiming the Divine Feminine</h2>
 
             <div class="retreats-ibiza-meta reveal" style="transition-delay:0.2s;">
                 <span class="offering-meta-label">Dates</span>
@@ -672,7 +684,7 @@
             </div>
 
             <div class="retreats-ibiza-cta reveal" style="transition-delay:0.2s;">
-                <a onclick="showPage('contact')" class="btn btn-primary">Register Interest for Ibiza Retreat</a>
+                <a onclick="showPage('contact')" class="btn btn-primary">I want a Retreat with Jo</a>
             </div>
 
         </div>
@@ -697,7 +709,7 @@
                 <img src="images/book_cover.jpeg" alt="Women Leading Sustainability: The Feminine Shift — book cover">
             </div>
             <div class="book-intro-text">
-                <h2>About the Book</h2>
+                <h2>About the book</h2>
                 <p>Read about the women leading sustainability 'method' of leadership, which if applied across sectors and genders, can lead to more decision making based on systems thinking, connectedness and empathy. If we tap into these strengths, we can all become more effective leaders. I teach this method of leadership within The Life Leadership Reset coaching practice.</p>
                 <div style="margin-top: 2.5rem;">
                     <a href="https://www.routledge.com/Women-Leading-Sustainability-The-Feminine-Shift/Sullivan/p/book/9781032976853" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buy the Book</a>
@@ -743,7 +755,7 @@
 
     <section class="book-why">
         <div class="book-why-inner">
-            <h2 class="reveal">Why I Wrote This Book</h2>
+            <h2 class="reveal">Why I wrote this book</h2>
             <p class="reveal">I've been lucky enough to live through several decades when positive environmental change was possible through effective advocacy and powerful campaigns. New regulatory frameworks on climate, oceans, forests, chemical safety and food and farming were achieved in the EU, leading to global agreements on climate and biodiversity. These were necessary measures to counterbalance high speed globalisation.</p>
             <p class="reveal">I spent 30 years leading groundbreaking advocacy campaigns, advising C-Suite and EU Commissioners, connecting campaigners with CEOs, activists with journalists, and whole industries with their future sustainability pathways. Yet progress was fragile and decision making was fast sinking into fear-based short-termism.</p>
             <p class="reveal">I decided to do a Summer project, interviewing some of the women I'd worked alongside and others like them, reaching out to include the widest range of ages, backgrounds, roles and responsibilities. I posted the women and their messages on LinkedIn and had such positive feedback that I was asked to write a book.</p>
@@ -827,7 +839,7 @@
 <footer>
     <h2 style="color: white;">MOJOMUNDI</h2>
     <p style="margin: 2rem 0;">Brussels | Online | Retreats</p>
-    <p style="margin-top: 3rem; opacity: 0.8; font-size: 0.9rem;">© 2026 MOJOMUNDI | Joanna Sullivan</p>
+    <p style="margin-top: 3rem; opacity: 0.8; font-size: 0.875rem;">© 2026 MOJOMUNDI | Joanna Sullivan</p>
 </footer>
 
 <script src="main.js"></script>
@@ -838,7 +850,7 @@
     <button onclick="lightboxPrev(event)" style="position:absolute; left:1rem; background:none; border:none; color:white; font-size:2.5rem; cursor:pointer; padding:1rem; opacity:0.7; line-height:1;">&#8249;</button>
     <img id="lightbox-img" src="" alt="Ibiza" style="max-width:90vw; max-height:90vh; border-radius:8px; object-fit:contain;">
     <button onclick="lightboxNext(event)" style="position:absolute; right:1rem; background:none; border:none; color:white; font-size:2.5rem; cursor:pointer; padding:1rem; opacity:0.7; line-height:1;">&#8250;</button>
-    <p id="lightbox-counter" style="position:absolute; bottom:1.2rem; left:50%; transform:translateX(-50%); color:white; opacity:0.5; font-family:'Raleway',sans-serif; font-size:0.8rem; letter-spacing:2px; margin:0;"></p>
+    <p id="lightbox-counter" style="position:absolute; bottom:1.2rem; left:50%; transform:translateX(-50%); color:white; opacity:0.5; font-family:'Jost',system-ui,sans-serif; font-size:0.875rem; letter-spacing:2px; margin:0;"></p>
 </div>
 
 </body>
