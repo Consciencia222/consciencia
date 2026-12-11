@@ -1,3 +1,56 @@
+// Per-page title and description. Keep in sync with PAGE_META in
+// netlify/edge-functions/page-meta.ts, which sets the same tags on the
+// server so search engines and link previews see them on first load.
+var SITE_URL = 'https://mojomundi.com';
+var PAGE_META = {
+    home: {
+        title: 'MOJO MUNDI | Kundalini Yoga & Leadership Coaching, Brussels',
+        description: 'The Elemental Reset and The Life Leadership Reset with Joanna Sullivan. Brussels and Online.',
+        ogTitle: 'MOJO MUNDI | Joanna Sullivan',
+        ogDescription: 'I bridge the world of sustainability with the wisdom of the soul. Inner peace for world peace.'
+    },
+    journey: {
+        title: 'My Journey | Joanna Sullivan, MOJO MUNDI',
+        description: "From founding Brussels' first sustainability agency to shamanic kundalini yoga and life leadership coaching: the story behind MOJO MUNDI."
+    },
+    offerings: {
+        title: 'Offerings: The Elemental Reset and The Life Leadership Reset | MOJO MUNDI',
+        description: 'Shamanic kundalini yoga, breathwork and life path coaching with Joanna Sullivan. Private 1:1 or small group, online or in person in Brussels.'
+    },
+    retreats: {
+        title: 'Restorative Retreats in Ibiza | MOJO MUNDI',
+        description: 'Deep rest in sacred spaces. A five-day Divine Feminine retreat in Ibiza with shamanic kundalini yoga, breathwork, moon ceremony and sound healing.'
+    },
+    book: {
+        title: 'Women Leading Sustainability: The Feminine Shift | Joanna Sullivan',
+        description: "Joanna Sullivan's book on the feminine method of leadership: systems thinking, connectedness and empathy, endorsed by sustainability leaders across policy and business."
+    },
+    contact: {
+        title: 'Contact and Book a Call | MOJO MUNDI',
+        description: 'Book a call or send an enquiry about The Elemental Reset, The Life Leadership Reset, retreats or speaking with Joanna Sullivan.'
+    }
+};
+
+function setHeadTag(selector, attr, value) {
+    var el = document.querySelector(selector);
+    if (el) el.setAttribute(attr, value);
+}
+
+function updatePageMeta(pageId) {
+    var meta = PAGE_META[pageId] || PAGE_META.home;
+    var url = SITE_URL + (pageId === 'home' ? '/' : '/' + pageId);
+    var ogTitle = meta.ogTitle || meta.title;
+    var ogDescription = meta.ogDescription || meta.description;
+    document.title = meta.title;
+    setHeadTag('meta[name="description"]', 'content', meta.description);
+    setHeadTag('link[rel="canonical"]', 'href', url);
+    setHeadTag('meta[property="og:url"]', 'content', url);
+    setHeadTag('meta[property="og:title"]', 'content', ogTitle);
+    setHeadTag('meta[property="og:description"]', 'content', ogDescription);
+    setHeadTag('meta[name="twitter:title"]', 'content', ogTitle);
+    setHeadTag('meta[name="twitter:description"]', 'content', ogDescription);
+}
+
 // Page Navigation — internal (DOM only, no URL change)
 function showPageInternal(pageId) {
     document.querySelectorAll('.page').forEach(page => {
@@ -10,7 +63,7 @@ function showPageInternal(pageId) {
     document.querySelectorAll('nav ul a').forEach(function(a) {
         a.classList.remove('nav-active');
     });
-    document.querySelectorAll('nav ul a[onclick*="' + pageId + '"]').forEach(function(a) {
+    document.querySelectorAll('nav ul a[data-page="' + pageId + '"]').forEach(function(a) {
         a.classList.add('nav-active');
     });
 
@@ -25,9 +78,7 @@ function showPageInternal(pageId) {
         hamburger.classList.remove('active');
     }
 
-    // Canonical stays pinned to the homepage on purpose: the whole site is
-    // a single page of content, so every route consolidates to
-    // mojomundi.com/ for SEO (avoids Google seeing duplicate pages).
+    updatePageMeta(pageId);
 }
 
 // Page Navigation — public (updates URL + DOM)
@@ -36,6 +87,17 @@ function showPage(pageId) {
     history.pushState({ page: pageId }, '', path);
     showPageInternal(pageId);
 }
+
+// Internal links (<a href="/offerings" data-page="offerings">) are real links,
+// so they work for search engines, keyboards and "open in new tab". A normal
+// click switches page in place without a reload.
+document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[data-page]');
+    if (!link || e.defaultPrevented || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    showPage(link.getAttribute('data-page'));
+});
 
 // Handle browser back / forward
 window.addEventListener('popstate', function(e) {
@@ -51,6 +113,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // Replace the initial history entry so back/forward works correctly
     history.replaceState({ page: pageId }, '', window.location.pathname);
     showPageInternal(pageId);
+    // Deep links such as /offerings#life-leadership-reset
+    if (window.location.hash) {
+        setTimeout(function() { smoothScroll(window.location.hash.slice(1)); }, 120);
+    }
 });
 
 // Mobile Menu Toggle
@@ -195,8 +261,15 @@ var lightboxIndex = 0;
 function openLightbox(el) {
     // Only cycle through the photos in the gallery that was clicked
     var gallery = el.closest('[data-gallery]') || el.closest('.ibiza-gallery');
-    var imgs = Array.from(gallery.querySelectorAll('img'));
-    lightboxImages = imgs.map(function(img) { return img.src; });
+    // Every photo in the group: visible images plus any "view all" extras
+    var imgs = Array.from(gallery.querySelectorAll('[data-full], img'));
+    imgs = imgs.filter(function(item, i) { return imgs.indexOf(item) === i; });
+    lightboxImages = imgs.map(function(img) {
+        return {
+            src: img.getAttribute('data-full') || img.currentSrc || img.src,
+            alt: img.getAttribute('alt') || img.getAttribute('data-alt') || ''
+        };
+    });
     lightboxIndex = imgs.indexOf(el);
     if (lightboxIndex === -1) lightboxIndex = 0;
     showLightboxImage();
@@ -205,7 +278,9 @@ function openLightbox(el) {
 }
 
 function showLightboxImage() {
-    document.getElementById('lightbox-img').src = lightboxImages[lightboxIndex];
+    var lightboxImg = document.getElementById('lightbox-img');
+    lightboxImg.src = lightboxImages[lightboxIndex].src;
+    lightboxImg.alt = lightboxImages[lightboxIndex].alt;
     document.getElementById('lightbox-counter').textContent = (lightboxIndex + 1) + ' / ' + lightboxImages.length;
 }
 
@@ -293,3 +368,84 @@ function goToOffer(id) {
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
 }
+
+// What's on: the next events from Bookwhen, as cards on the home page.
+// The list comes from /api/whats-on (netlify/functions/whats-on.mjs). If it
+// can't be loaded, the "See upcoming classes" link in the HTML stays in place.
+function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, function(c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+}
+
+function eventDateParts(isoDate) {
+    var d = new Date(isoDate + 'T12:00:00Z');
+    if (isNaN(d)) return { day: '', label: '' };
+    var opts = { timeZone: 'UTC' };
+    return {
+        day: d.toLocaleDateString('en-GB', Object.assign({ day: 'numeric' }, opts)),
+        label: d.toLocaleDateString('en-GB', Object.assign({ weekday: 'short' }, opts)) + ' · ' +
+               d.toLocaleDateString('en-GB', Object.assign({ month: 'short' }, opts))
+    };
+}
+
+function renderWhatsOn(events) {
+    var box = document.getElementById('whats-on-cards');
+    if (!box || !events || !events.length) return;
+    box.innerHTML = events.map(function(ev) {
+        var date = eventDateParts(ev.date);
+        var facts = [ev.time, ev.location].filter(Boolean).map(escapeHtml).join(' · ');
+        return '<a class="event-card" href="' + escapeHtml(ev.url) + '" target="_blank" rel="noopener">' +
+            '<span class="event-card-body">' +
+                '<span class="event-card-date"><span class="event-card-day">' + escapeHtml(date.day) + '</span>' +
+                    '<span class="event-card-month">' + escapeHtml(date.label) + '</span></span>' +
+                '<span class="event-card-title">' + escapeHtml(ev.title) + '</span>' +
+                (facts ? '<span class="event-card-facts">' + facts + '</span>' : '') +
+                (ev.summary ? '<span class="event-card-summary">' + escapeHtml(ev.summary) + '</span>' : '') +
+                '<span class="event-card-link">Book now</span>' +
+            '</span></a>';
+    }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (!document.getElementById('whats-on-cards')) return;
+    fetch('/api/whats-on')
+        .then(function(r) { return r.ok ? r.json() : { events: [] }; })
+        .then(function(data) { renderWhatsOn(data.events); })
+        .catch(function() { /* keep the fallback link */ });
+});
+
+// MOJO MUNDI Method graphic (Offerings page): hovering, tapping or focusing a
+// step on the spiral or in the list makes it the active step, shown in
+// spark orange on both.
+function setMethodStep(step) {
+    document.querySelectorAll('.method-ring, .method-step').forEach(function(el) {
+        el.classList.toggle('is-active', el.getAttribute('data-step') === String(step));
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.method-ring, .method-step').forEach(function(el) {
+        var activate = function() { setMethodStep(el.getAttribute('data-step')); };
+        el.addEventListener('mouseenter', activate);
+        el.addEventListener('click', activate);
+        el.addEventListener('focus', activate);
+    });
+});
+
+// Spark highlights: draw the orange underline in as each key word comes into view
+(function() {
+    if (!('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js-spark');
+    var sparkObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-lit');
+                sparkObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.6 });
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.spark-word').forEach(function(el) { sparkObserver.observe(el); });
+    });
+})();
