@@ -711,7 +711,7 @@
 
         .hero-home-inner {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr auto;
             align-items: center;
             width: 100%;
         }
@@ -767,6 +767,7 @@
 
         .hero-home-portrait {
             height: 92vh;
+            width: min(calc(92vh * 0.8), 50vw);
             overflow: hidden;
         }
 
@@ -790,6 +791,7 @@
                 order: 1;
             }
             .hero-home-portrait {
+                width: auto;
                 height: 72vw;
                 min-height: 260px;
                 max-height: 480px;
