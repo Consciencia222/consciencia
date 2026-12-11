@@ -3716,9 +3716,9 @@ nav ul a:hover { color: var(--grape-hover); }
    ============================================ */
 .hero-home-portrait .hero-home-frame {
     width: 100%;
-    max-width: 323px;
+    max-width: 380px;
     aspect-ratio: 1100 / 1508;
-    background: #F2E8F1; /* pale grape, as in the Method spiral */
+    background: #F7F1F6; /* very pale grape, as light as the grey "Bridging policy" section */
     overflow: hidden;
 }
 .hero-home-portrait .hero-home-frame img.hero-home-cutout {
@@ -3731,6 +3731,6 @@ nav ul a:hover { color: var(--grape-hover); }
 }
 @media (max-width: 900px) {
     .hero-home-portrait { justify-content: center; }
-    .hero-home-portrait .hero-home-frame { max-width: 250px; margin: 0 auto; }
+    .hero-home-portrait .hero-home-frame { max-width: 290px; margin: 0 auto; }
     .hero-home-portrait .hero-home-frame img.hero-home-cutout { height: 100%; min-height: 0; }
 }
