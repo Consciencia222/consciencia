@@ -75,16 +75,49 @@
             --line:  #D9DCDE;  /* borders and input outlines */
             --muted: #6B7075;  /* small print, secondary text */
             --grape: #7B3477;  /* primary buttons, links, logo mark */
-            --spark: #FF7420;  /* accent only: nav line, FAQ dots, "What's On" hover, form error borders. Never text */
+            --spark: #FF7420;  /* MOJO, the spark. See the style notes below */
+            --spark-ink: #1E2124; /* text set on a spark-orange background */
             --grape-hover: color-mix(in srgb, var(--grape) 82%, black);
+
+            /* STYLE NOTES: colour
+               Grape is the brand: logo, wordmark, links, buttons. Mist and
+               paper are MUNDI, the ground: calm, generous space.
+               Spark (burnt) orange is MOJO, the moment of energy. It is used
+               as fine line, never as a filled block, so the site feels
+               sharp, tailored and editorial:
+                 1. 1px burnt orange divider lines and grid borders: the
+                    Method frame and step rules, FAQ rules, event cards,
+                    offer details
+                 2. Oversized burnt orange quotation marks on client
+                    testimonials
+                 3. The active step of the MOJO MUNDI Method
+               No thick coloured boxes, fills or heavy bars. Never set body
+               text in orange (it fails contrast on white).
+
+               STYLE NOTES: photography
+               All photography shares one medium-format analog film grade,
+               inspired by Kodak Portra 400: warm, luminous skin tones and
+               amber highlights; gently lifted, velvety shadows with softened
+               contrast; desaturated greens and blues so backgrounds never
+               clash with grape and burnt orange; crisp micro-texture with
+               subtle, fine film grain. Graded files live in images/graded/.
+
+               STYLE NOTES: scale
+               Dramatic contrast. Very large serif display lines (tight
+               leading, slight negative tracking), small tracked uppercase
+               sans labels, and generous white space around both. */
 
             /* Fonts */
             --font-serif: 'Newsreader', Georgia, serif;
             --font-sans:  'Jost', system-ui, sans-serif;
 
             /* Type scale (mobile to desktop) */
-            --fs-hero:    clamp(2rem, 1.41rem + 2.61vw, 3.5rem);      /* 32px to 56px */
-            --fs-section: clamp(1.5rem, 1.21rem + 1.3vw, 2.25rem);    /* 24px to 36px */
+            --fs-display: clamp(3rem, 1.8rem + 5.3vw, 7.5rem);        /* 48px to 120px: page titles */
+            --fs-hero:    clamp(2.5rem, 1.55rem + 4.2vw, 5.5rem);     /* 40px to 88px */
+            --fs-section: clamp(1.875rem, 1.35rem + 2.3vw, 3.25rem);  /* 30px to 52px */
+            --fs-label:   0.75rem;   /* 12px tracked uppercase labels */
+            --tracking-label: 0.28em;
+            --space-section: clamp(5rem, 3rem + 7vw, 9.5rem);
             --fs-card:    clamp(1.25rem, 1.15rem + 0.43vw, 1.5rem);   /* 20px to 24px */
             --fs-body:    clamp(1.0625rem, 1.04rem + 0.11vw, 1.125rem); /* 17px to 18px */
             --fs-button:  1rem;      /* 16px */
@@ -3004,3 +3037,674 @@ a.btn-secondary[href*="bookwhen.com"]:hover::after {
         padding: 3rem 0;
     }
 }
+
+/* ============================================
+   HOME: compact FAQ list
+   ============================================ */
+.faq-question {
+    padding: 0.95rem 0;
+    gap: 1.5rem;
+}
+.faq-icon { width: 16px; height: 16px; }
+
+/* ============================================
+   HOME: What's on, event cards from Bookwhen
+   ============================================ */
+.whats-on-intro {
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+}
+.whats-on-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    text-align: left;
+}
+.event-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+}
+.event-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--grape);
+    box-shadow: 0 18px 40px -24px rgba(51, 56, 60, 0.45);
+}
+.event-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.6rem 1.5rem 1.6rem;
+    flex: 1;
+}
+.event-card-date {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 1px solid var(--line);
+}
+.event-card-day {
+    font-family: var(--font-serif);
+    font-size: 3.25rem;
+    line-height: 1;
+    color: var(--grape);
+}
+.event-card-month {
+    font-family: var(--font-sans);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.event-card-facts {
+    font-size: var(--fs-small);
+    color: var(--ink);
+}
+.event-card-title {
+    font-family: var(--font-serif);
+    font-size: var(--fs-card);
+    line-height: 1.25;
+}
+.event-card-summary {
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--muted);
+}
+.event-card-link {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    font-family: var(--font-sans);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-color: var(--spark);
+    text-underline-offset: 6px;
+}
+.event-card--fallback { grid-column: 1 / -1; max-width: 420px; margin: 0 auto; width: 100%; text-align: center; }
+.whats-on-all { margin-top: 2.5rem; }
+@media (max-width: 1000px) {
+    .whats-on-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .whats-on-cards { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   HOME: closing call to action
+   ============================================ */
+.home-closing-cta {
+    background: var(--mist);
+    padding: 6rem 2rem;
+    text-align: center;
+}
+.home-closing-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--fs-hero);
+    line-height: 1.15;
+    margin: 0 auto 2.5rem;
+    max-width: 14ch;
+}
+@media (max-width: 768px) {
+    .home-closing-cta { padding: 4rem 1.5rem; }
+}
+
+/* ============================================
+   THE FEMININE SHIFT: cover and endorsements
+   sit higher, larger cover at a slight angle
+   ============================================ */
+.book-hero { padding: 4.5rem 2rem 1.5rem; }
+.book-intro { padding: 2rem 2rem 0; }
+.book-intro .book-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+    margin-bottom: 3rem;
+}
+.book-intro-cover {
+    overflow: visible;
+    max-width: 440px;
+    width: 100%;
+    justify-self: center;
+    padding: 1.5rem;
+}
+.book-intro-cover img {
+    transform: rotate(-4deg);
+    box-shadow: 0 30px 60px -28px rgba(51, 56, 60, 0.55), 0 8px 18px -10px rgba(51, 56, 60, 0.3);
+    transition: filter 0.4s, transform 0.5s ease;
+}
+.book-intro-cover:hover img { transform: rotate(-2deg) translateY(-4px); }
+@media (max-width: 768px) {
+    .book-hero { padding: 3rem 1.5rem 1rem; }
+    .book-intro { padding: 1rem 1.5rem 0; }
+    .book-intro-cover { max-width: 320px; }
+}
+
+/* ============================================
+   FOOTER: social links
+   ============================================ */
+.footer-social {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+footer .footer-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    font-size: var(--fs-small);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.3s, background 0.3s;
+}
+footer .footer-social a:hover {
+    border-color: var(--spark);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* ============================================
+   SCALE: dramatic contrast between very large
+   serif display lines and small tracked labels,
+   with generous white space (see style notes)
+   ============================================ */
+section { padding: var(--space-section) 2rem; }
+@media (max-width: 768px) {
+    section { padding: clamp(4rem, 14vw, 5.5rem) 1.5rem; }
+}
+.section-title {
+    margin-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+}
+.offerings-hero-h1,
+.retreats-hero-h1,
+.book-hero-h1,
+.contact-hero-h1 {
+    font-size: var(--fs-display);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+.hero-home-h1,
+.journey-hero-title,
+.home-closing-title {
+    font-size: var(--fs-hero);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.hero-eyebrow,
+.offering-meta-label,
+.explore-link,
+.event-card-month,
+.method-box-label,
+.method-step-label {
+    font-family: var(--font-sans);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+}
+.hero-eyebrow { margin-bottom: 2.25rem; }
+
+/* Header wordmark in grape, next to the spiral */
+.logo span {
+    color: var(--grape);
+    letter-spacing: 0.04em;
+}
+
+/* ============================================
+   SPARK: orange highlighter under key words in
+   display headlines. Draws in when shown.
+   ============================================ */
+.spark-word {
+    font-style: inherit;
+    color: inherit;
+    background-image: linear-gradient(var(--spark), var(--spark));
+    background-repeat: no-repeat;
+    background-position: 0 90%;
+    background-size: 100% 0.3em;
+    padding: 0 0.05em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+/* main.js adds .is-lit as the word scrolls into view */
+.js-spark .spark-word { background-size: 0 0.3em; }
+.js-spark .spark-word.is-lit {
+    animation: sparkIn 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both;
+}
+em.spark-word { font-style: italic; }
+@keyframes sparkIn {
+    from { background-size: 0 0.3em; }
+    to   { background-size: 100% 0.3em; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .js-spark .spark-word { background-size: 100% 0.3em; animation: none !important; }
+}
+
+/* ============================================
+   OFFERINGS: the MOJO MUNDI Method, bold orange
+   box and the signature spiral graphic
+   ============================================ */
+.method-box-section {
+    padding: clamp(3rem, 6vw, 5rem) 2rem var(--space-section);
+}
+.method-box {
+    max-width: 1100px;
+    padding: clamp(2.5rem, 1.5rem + 5vw, 5.5rem);
+    background: var(--spark);
+    border-left: none;
+    border-radius: 8px;
+    color: var(--spark-ink);
+}
+.method-box-label {
+    display: block;
+    color: var(--spark-ink);
+    margin-bottom: 1.5rem;
+}
+.method-box-title {
+    font-family: var(--font-serif);
+    font-size: var(--fs-section);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--spark-ink);
+    margin-bottom: 1.75rem;
+}
+.method-box p {
+    max-width: 62ch;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--spark-ink);
+}
+
+.method-graphic {
+    max-width: 1100px;
+    margin: clamp(3.5rem, 6vw, 6rem) auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+}
+.method-spiral {
+    display: block;
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+    margin: 0 auto;
+    overflow: visible;
+}
+.method-ring { cursor: pointer; --ring: #DCC1D9; --ring-text: var(--grape); }
+.method-ring[data-step="1"] { --ring: var(--grape); --ring-text: #FFFFFF; }
+.method-ring[data-step="3"] { --ring: #E4D0E2; }
+.method-ring[data-step="4"] { --ring: #EBDCEA; }
+.method-ring[data-step="5"] { --ring: #F2E8F1; }
+.method-ring.is-active { --ring: var(--spark); --ring-text: var(--spark-ink); }
+.method-ring circle { fill: var(--ring); transition: fill 0.4s ease; }
+.method-ring-band {
+    fill: none;
+    stroke: var(--ring);
+    stroke-linecap: round;
+    transition: stroke 0.4s ease;
+}
+.method-ring text {
+    fill: var(--ring-text);
+    text-anchor: middle;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 3px;
+    transition: fill 0.4s ease;
+    pointer-events: none;
+}
+.method-ring .method-ring-quality {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+}
+.method-ring[data-step="1"] .method-ring-name { font-size: 17px; }
+.method-ring[data-step="1"] .method-ring-num { font-size: 12px; letter-spacing: 3px; }
+
+.method-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.method-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.15rem 0;
+    border-top: 1px solid var(--line);
+    cursor: pointer;
+    outline-offset: 6px;
+}
+.method-step:last-child { border-bottom: 1px solid var(--line); }
+.method-step-label { color: var(--muted); }
+.method-step-name {
+    align-self: flex-start;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    background-image: linear-gradient(var(--spark), var(--spark));
+    background-repeat: no-repeat;
+    background-position: 0 90%;
+    background-size: 0 0.3em;
+    transition: background-size 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.method-step.is-active .method-step-name { background-size: 100% 0.3em; }
+.method-step-learn {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--muted);
+}
+.method-step-learn strong {
+    font-weight: 500;
+    color: var(--ink);
+    margin-right: 0.35rem;
+}
+@media (max-width: 900px) {
+    .method-graphic { grid-template-columns: 1fr; }
+    .method-spiral { max-width: 400px; }
+}
+@media (max-width: 600px) {
+    .method-box-section { padding-left: 1rem; padding-right: 1rem; }
+    .method-box { padding: 2.5rem 1.5rem; }
+    .method-spiral { max-width: 100%; }
+}
+
+/* Offerings: half the space between the Method graphic and the quotes below */
+.method-box-section { padding-bottom: calc(var(--space-section) / 2); }
+#five-step-method + .offerings-testimonial { padding-top: 3rem; }
+
+/* ============================================
+   THE FEMININE SHIFT: editorial photo groups
+   ============================================ */
+.book-gallery .wrap { max-width: 1100px; }
+.fs-group + .fs-group { margin-top: clamp(5rem, 10vw, 9rem); }
+.fs-group figure { margin: 0; }
+.fs-group img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    cursor: zoom-in;
+    transition: opacity 0.3s;
+}
+.fs-group img:hover { opacity: 0.92; }
+.fs-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: end;
+}
+.fs-group--wide .fs-head { grid-template-columns: 1fr; gap: 2rem; }
+.fs-group--wide .fs-caption {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 2rem;
+}
+.fs-group--wide .fs-view-all { margin-left: auto; }
+.fs-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+}
+.fs-caption-label {
+    font-family: var(--font-sans);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.fs-caption-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--fs-section);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0 0 0.75rem;
+}
+.fs-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    margin-top: clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+}
+.fs-col {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 3vw, 2.5rem);
+}
+.fs-col--offset { padding-top: clamp(3rem, 9vw, 8rem); }
+.fs-item--small { width: 78%; }
+.fs-col--offset .fs-item--small { align-self: flex-end; }
+@media (max-width: 760px) {
+    .fs-head { grid-template-columns: 1fr; gap: 1.5rem; }
+    .fs-group--wide .fs-view-all { margin-left: 0; }
+    .fs-item--small { width: 100%; }
+}
+
+/* Feminine Shift: lead photos kept to a modest size; every other photo
+   opens from the "View all" button */
+.fs-head { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); justify-content: center; }
+.fs-group--wide .fs-head { grid-template-columns: minmax(0, 820px); justify-content: center; }
+.fs-lead img { max-height: 560px; object-fit: cover; }
+.fs-group + .fs-group { margin-top: clamp(4rem, 7vw, 6rem); }
+@media (max-width: 760px) {
+    .fs-head { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   HOME HERO: text and portrait grouped as one
+   centred composition on wider screens, with the
+   portrait slightly overlapping the text column
+   ============================================ */
+@media (min-width: 901px) {
+    .hero-home-inner {
+        grid-template-columns: minmax(0, 560px) minmax(0, 460px);
+        justify-content: center;
+        column-gap: clamp(2.5rem, 5vw, 5.5rem);
+        padding: 0 2rem;
+        box-sizing: border-box;
+    }
+    .hero-home-text { padding: 5rem 0; }
+    .hero-home-body { max-width: 46ch; }
+    .hero-home .hero-cta { justify-content: flex-start; }
+    .hero-home-portrait { padding: 3rem 0; }
+    .hero-home-portrait img { max-width: 460px; }
+}
+@media (max-width: 900px) {
+    .hero-home .hero-cta { justify-content: flex-start; }
+}
+
+/* ============================================
+   ONE PHOTO GRADE across the site: warm, slightly
+   desaturated, softened contrast. Replaces the
+   old per-section sepia filters and hover changes.
+   Not applied to the logo or icons.
+   ============================================ */
+:root { --photo-grade: sepia(14%) saturate(82%) contrast(94%) brightness(101%); }
+main img, .page img, #lightbox-img,
+.journey-divider img, .journey-divider:hover img,
+.book-intro-cover img, .book-intro-cover:hover img,
+[class*="-portrait"] img, [class*="-portrait"]:hover img,
+[class*="-image"] img, [class*="-image"]:hover img {
+    filter: var(--photo-grade);
+}
+.page img.spiral, nav img { filter: none; }
+/* Studio shots on white: same warmth, but lifted so the white backdrop
+   stays white and the photo melts into the page instead of showing a box */
+.page img.photo-on-white { filter: sepia(12%) saturate(85%) contrast(96%) brightness(108%); }
+
+/* Hero: tighter pairing, buttons aligned with the text edge */
+@media (min-width: 901px) {
+    .hero-home-inner {
+        grid-template-columns: minmax(0, 520px) minmax(0, 440px);
+        column-gap: clamp(2rem, 4vw, 4rem);
+    }
+}
+.hero-home .hero-cta { margin-left: -0.5rem; }
+@media (min-width: 901px) {
+    .hero-home-inner {
+        grid-template-columns: minmax(0, 580px) minmax(0, 420px);
+        column-gap: 1.5rem;
+    }
+    .hero-home-h1 { text-wrap: wrap; white-space: nowrap; }
+    .hero-home-portrait { justify-content: flex-start; }
+}
+
+/* ============================================
+   PHOTO GRADE: superseded. Photography is now
+   graded at source (images/graded/): a single
+   medium-format analog film look inspired by Kodak
+   Portra 400 — warm luminous skin and amber
+   highlights, lifted velvety shadows, softened
+   contrast, desaturated greens and blues that sit
+   with grape and burnt orange, crisp micro-texture
+   and fine film grain. No CSS filter on top.
+   ============================================ */
+.page img, .page img.photo-on-white, #lightbox-img,
+.journey-divider img, .journey-divider:hover img,
+.book-intro-cover img, .book-intro-cover:hover img,
+[class*="-portrait"] img, [class*="-portrait"]:hover img,
+[class*="-image"] img, [class*="-image"]:hover img { filter: none; }
+
+
+/* ============================================
+   ORANGE AS LINE: 1px burnt orange rules and
+   grid borders instead of filled boxes
+   ============================================ */
+:root { --rule: 1px solid var(--spark); }
+
+/* Method: tailored frame instead of an orange block */
+.method-box {
+    background: transparent;
+    border: var(--rule);
+    border-radius: 0;
+    color: var(--ink);
+}
+.method-box-label { color: var(--muted); }
+.method-box-title, .method-box p { color: var(--ink); }
+.method-step { border-top: var(--rule); }
+.method-step:last-child { border-bottom: var(--rule); }
+
+/* FAQ rules */
+.faq-item { border-bottom: var(--rule); }
+.faq-item:first-child { border-top: var(--rule); }
+
+/* What's On cards: square, sharp, 1px grid border */
+.event-card {
+    border: var(--rule);
+    border-radius: 0;
+}
+.event-card:hover { border-color: var(--spark); box-shadow: none; transform: translateY(-3px); }
+.event-card-date { border-bottom: var(--rule); }
+
+/* Offer details divider */
+.offering-card-meta { border-top: var(--rule); }
+
+/* ============================================
+   TESTIMONIALS: oversized burnt orange quotes
+   ============================================ */
+.testimonial-pullquote,
+#offerings .testimonial-pullquote,
+#journey .testimonial-pullquote,
+.testimonials-section .testimonial-pullquote,
+.bg-cream .testimonial-pullquote {
+    background: transparent;
+    border: none;
+    border-top: var(--rule);
+    border-radius: 0;
+    padding: 4.5rem 0 2rem;
+}
+.testimonial-pullquote blockquote { position: relative; }
+.testimonial-pullquote blockquote::before {
+    content: '\201C';
+    position: absolute;
+    top: -4.6rem;
+    left: -0.3rem;
+    font-family: var(--font-serif);
+    font-style: normal;
+    font-size: 7rem;
+    line-height: 1;
+    color: var(--spark);
+}
+.testimonial-pullquote blockquote::after { content: none; }
+@media (max-width: 768px) {
+    .testimonial-pullquote,
+    #offerings .testimonial-pullquote,
+    #journey .testimonial-pullquote { padding: 3.75rem 0 1.5rem; }
+    .testimonial-pullquote blockquote::before { font-size: 5.5rem; top: -3.8rem; }
+}
+
+/* Method intro: a single 1px burnt orange divider line, no box */
+.method-box {
+    border: none;
+    border-top: var(--rule);
+    padding: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 0;
+    background: transparent;
+}
+
+/* Remaining thick orange marks become 1px lines */
+nav ul a::after { height: 1px; border-radius: 0; }
+.spark-word,
+.js-spark .spark-word.is-lit {
+    background-size: 100% 1px;
+    background-position: 0 92%;
+}
+.js-spark .spark-word { background-size: 0 1px; }
+@keyframes sparkIn {
+    from { background-size: 0 1px; }
+    to   { background-size: 100% 1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .js-spark .spark-word { background-size: 100% 1px; }
+}
+.method-step-name { background-size: 0 1px; background-position: 0 96%; }
+.method-step.is-active .method-step-name { background-size: 100% 1px; }
+.method-steps .method-step { border-top: var(--rule); }
+.method-steps .method-step:last-child { border-bottom: var(--rule); }
+.method-steps { border-top: none; }
+
+/* Home: testimonial names sit closer to their quotes */
+.testimonials-section .testimonial-pullquote blockquote { margin-bottom: 0.4rem; }
+
+/* Home: no dividing lines between the FAQ questions */
+#home .faq-item,
+#home .faq-item:first-child { border-top: none; border-bottom: none; }
+
+/* Navigation menu in grape */
+nav ul a,
+nav ul a.nav-active,
+nav ul a:visited { color: var(--grape); }
+nav ul a:hover { color: var(--grape-hover); }

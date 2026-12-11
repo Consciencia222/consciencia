@@ -4,34 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- SEO Meta Tags -->
-    <title>MOJOMUNDI | Kundalini Yoga &amp; Leadership Coaching, Brussels</title>
+    <!-- SEO Meta Tags: these are the home page values. The page-meta edge
+         function swaps in each page's own title, description and URL before
+         the page is sent, and main.js updates them on in-page navigation. -->
+    <title>MOJO MUNDI | Kundalini Yoga &amp; Leadership Coaching, Brussels</title>
     <meta name="description" content="The Elemental Reset and The Life Leadership Reset with Joanna Sullivan. Brussels and Online.">
-    <meta name="keywords" content="shamanic kundalini yoga, conscious leadership, transformational retreats, breathwork, feminine leadership, sustainability, Joanna Sullivan, sacred healing, Brussels">
     <meta name="author" content="Joanna Sullivan">
-    
-    <!-- Open Graph / Facebook -->
+
+    <!-- Open Graph / LinkedIn / Facebook -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MOJO MUNDI">
     <meta property="og:url" content="https://mojomundi.com/">
-    <meta property="og:title" content="MOJOMUNDI | Joanna Sullivan">
+    <meta property="og:title" content="MOJO MUNDI | Joanna Sullivan">
     <meta property="og:description" content="I bridge the world of sustainability with the wisdom of the soul. Inner peace for world peace.">
     <meta property="og:image" content="https://mojomundi.com/images/og-image.jpg">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://mojomundi.com/">
-    <meta property="twitter:title" content="MOJOMUNDI | Joanna Sullivan">
-    <meta property="twitter:description" content="I bridge the world of sustainability with the wisdom of the soul. Inner peace for world peace.">
-    <meta property="twitter:image" content="https://mojomundi.com/images/twitter-image.jpg">
-    
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MOJO MUNDI: Inner peace for world peace. Joanna Sullivan in a bamboo forest.">
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MOJO MUNDI | Joanna Sullivan">
+    <meta name="twitter:description" content="I bridge the world of sustainability with the wisdom of the soul. Inner peace for world peace.">
+    <meta name="twitter:image" content="https://mojomundi.com/images/og-image.jpg">
+
     <!-- Canonical -->
-    <link rel="canonical" href="https://mojomundi.com/" id="canonical-url">
+    <link rel="canonical" href="https://mojomundi.com/">
 
     <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    
+    <meta name="theme-color" content="#7B3477">
+
     <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
@@ -40,9 +47,9 @@
 
 <nav>
     <div class="nav-wrap">
-        <a href="#" class="logo" onclick="showPage('home')">
-            <img src="images/mojomundi-logo-grape.jpg" alt="MOJOMUNDI logo" class="spiral">
-            <span>MOJOMUNDI</span>
+        <a href="/" class="logo" data-page="home">
+            <img src="/.netlify/images?url=/images/mojomundi-logo-grape.jpg&amp;w=104" width="52" height="52" alt="MOJO MUNDI logo" class="spiral">
+            <span>MOJO MUNDI</span>
         </a>
         <div class="hamburger" onclick="toggleMenu()">
             <span></span>
@@ -50,13 +57,12 @@
             <span></span>
         </div>
         <ul id="nav-menu">
-            <li><a onclick="showPage('home')">Home</a></li>
-            <li><a onclick="showPage('journey')">My Journey</a></li>
-            <li><a onclick="showPage('offerings')">Offerings</a></li>
-            <li><a onclick="showPage('retreats')">Retreats</a></li>
-            <li><a onclick="showPage('book')">The Feminine Shift</a></li>
-            <li><a href="https://bookwhen.com/inconsciousmovement" target="_blank" rel="noopener" title="Book online">What's On</a></li>
-            <li><a onclick="showPage('contact')">Contact</a></li>
+            <li><a href="/" data-page="home">Home</a></li>
+            <li><a href="/journey" data-page="journey">My Journey</a></li>
+            <li><a href="/offerings" data-page="offerings">Offerings</a></li>
+            <li><a href="/retreats" data-page="retreats">Retreats</a></li>
+            <li><a href="/book" data-page="book">The Feminine Shift</a></li>
+            <li><a href="/contact" data-page="contact">Contact</a></li>
         </ul>
     </div>
 </nav>
@@ -68,15 +74,15 @@
     <section class="hero-home">
         <div class="hero-home-inner">
             <div class="hero-home-text">
-                <h1 class="hero-home-h1">Inner peace for<br>world peace</h1>
+                <h1 class="hero-home-h1">Inner peace for<br><em>world peace</em></h1>
                 <p class="hero-home-body">I'm Joanna. I founded Brussels' first sustainability agency, and I now work with leaders on the human side of change. Global transformation and personal transformation are inseparable. Sustainability starts within.</p>
                 <div class="hero-cta">
-                    <a onclick="showPage('contact')" class="btn btn-primary btn-dark">Book a Call</a>
+                    <a href="/contact" data-page="contact" class="btn btn-primary btn-dark">Book a Call</a>
                     <a href="https://bookwhen.com/inconsciousmovement" target="_blank" rel="noopener" class="btn btn-secondary" title="Book online">What's On</a>
                 </div>
             </div>
             <div class="hero-home-portrait">
-                <img src="images/hero_studio_arms_crossed.jpeg" alt="Joanna Sullivan in black with arms folded, smiling warmly against a white background" style="object-position: center top;" />
+                <img class="photo-on-white" src="/.netlify/images?url=/images/natural/hero_studio_arms_crossed.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/natural/hero_studio_arms_crossed.jpeg&amp;w=480 480w, /.netlify/images?url=/images/natural/hero_studio_arms_crossed.jpeg&amp;w=800 800w, /.netlify/images?url=/images/natural/hero_studio_arms_crossed.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/natural/hero_studio_arms_crossed.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/natural/hero_studio_arms_crossed.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 90vw, 520px" fetchpriority="high" alt="Joanna Sullivan in black with arms folded, smiling warmly against a white background" style="object-position: center top;" />
             </div>
         </div>
     </section>
@@ -87,23 +93,23 @@
             <h2 class="section-title">Bridging policy, power and peace</h2>
             <div class="credentials-grid reveal">
                 <div class="credential-panel">
-                    <img src="images/sofa_mural_portrait.jpeg" alt="Joanna Sullivan smiling, seated on a cream sofa in front of a botanical mural" style="object-position: center top;">
+                    <img src="/.netlify/images?url=/images/graded/sofa_mural_portrait.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/sofa_mural_portrait.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/sofa_mural_portrait.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/sofa_mural_portrait.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/sofa_mural_portrait.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/sofa_mural_portrait.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 33vw" loading="lazy" decoding="async" alt="Joanna Sullivan smiling, seated on a cream sofa in front of a botanical mural" style="object-position: center top;">
                     <h3>30 years leading change</h3>
                     <p>Helping guide sustainability policies through powerful advocacy, effective communication, creative campaigns and leadership coalitions, so climate and nature can thrive.</p>
                 </div>
                 <div class="credential-panel">
-                    <img src="images/andes_ceremony.jpeg" alt="Joanna Sullivan receiving a blessing from an Andean elder in ceremony" style="object-position: center 30%;">
+                    <img src="/.netlify/images?url=/images/graded/andes_ceremony.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/andes_ceremony.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/andes_ceremony.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/andes_ceremony.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/andes_ceremony.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/andes_ceremony.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 33vw" loading="lazy" decoding="async" alt="Joanna Sullivan receiving a blessing from an Andean elder in ceremony" style="object-position: center 30%;">
                     <h3>A decision to learn more</h3>
                     <p>Exploring Indigenous wisdom and learning somatic practices in a decade of travel to sacred corners of the world, ending by qualifying as a shamanic kundalini yoga teacher in Ireland.</p>
                 </div>
                 <div class="credential-panel">
-                    <img src="images/tree_meditation.jpeg" alt="Joanna Sullivan meditating cross-legged between tall cedar trunks" style="object-position: center 66%;">
+                    <img src="/.netlify/images?url=/images/graded/tree_meditation.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/tree_meditation.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/tree_meditation.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/tree_meditation.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/tree_meditation.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/tree_meditation.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 33vw" loading="lazy" decoding="async" alt="Joanna Sullivan meditating cross-legged between tall cedar trunks" style="object-position: center 66%;">
                     <h3>Guiding your transformation</h3>
                     <p>Creating space to help you journey within and find new resources of calm, clarity and courage through <a href="/offerings#life-leadership-reset" class="plain-link" onclick="goToOffer('life-leadership-reset'); return false;">Life Leadership Coaching</a> and <a href="/offerings#somatic-integration" class="plain-link" onclick="goToOffer('somatic-integration'); return false;">Elemental Reset</a>.</p>
                 </div>
             </div>
             <div style="text-align: center; margin-top: 3rem;">
-                <a onclick="showPage('journey')" class="btn btn-primary">Read My Story</a>
+                <a href="/journey" data-page="journey" class="btn btn-primary">Read My Story</a>
             </div>
         </div>
     </section>
@@ -146,22 +152,31 @@
                     <p>Life path and leadership coaching, informed by six decades of life, three decades of leadership and two decades of coaching experience.</p>
                 </div>
                 <div class="pillar reveal">
-                    <h3><a href="/offerings#transformation-retreats" class="plain-link" onclick="goToOffer('transformation-retreats'); return false;">Restorative Retreat</a></h3>
+                    <h3><a href="/offerings#transformation-retreats" class="plain-link" onclick="goToOffer('transformation-retreats'); return false;">Restorative Retreats</a></h3>
                     <p>A half day, a day or several days of deep rest and sacred practice to restore energetic flow and reconnect to your inner voice.</p>
                 </div>
             </div>
         </div>
     </section>
     <div style="overflow: hidden; height: 55vw; max-height: 520px; min-height: 260px; margin-top: -5rem;">
-        <img src="images/green_moss_landscape.jpeg" alt="Green moss landscape" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <img src="/.netlify/images?url=/images/graded/green_moss_landscape.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/green_moss_landscape.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/green_moss_landscape.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/green_moss_landscape.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/green_moss_landscape.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/green_moss_landscape.jpeg&amp;w=2000 2000w" sizes="100vw" loading="lazy" decoding="async" alt="Green moss landscape" style="width: 100%; height: 100%; object-fit: cover; display: block;">
     </div>
 
     <!-- WHAT'S ON -->
     <section id="whats-on" class="newsletter-section">
         <div class="wrap" style="text-align: center;">
             <h2 class="section-title">What's on</h2>
-            <p class="whats-on-intro" style="max-width: 600px; margin: 0 auto 2.5rem;">Through the platform below you can jump straight to book a somatic kundalini class or a life path workshop. All new events are posted here. If you prefer a private session, please get in contact by email via the <a href="/contact" class="plain-link" onclick="showPage('contact'); return false;">contact page</a>.</p>
-            <iframe src="https://bookwhen.com/inconsciousmovement/iframe" title="What's On: Bookwhen schedule" frameborder="0" scrolling="yes" seamless="seamless" loading="lazy" style="display:block;border:none;width:100%;height:225px;"></iframe>
+            <p class="whats-on-intro">Book a somatic kundalini class or a life path workshop. If you prefer a private session, please get in touch via the <a href="/contact" class="plain-link" data-page="contact">contact page</a>.</p>
+            <div class="whats-on-cards" id="whats-on-cards" aria-live="polite">
+                <!-- Filled from Bookwhen by main.js; this link is the fallback -->
+                <a class="event-card event-card--fallback" href="https://bookwhen.com/mojomundi" target="_blank" rel="noopener">
+                    <span class="event-card-body">
+                        <span class="event-card-title">See upcoming classes and workshops</span>
+                        <span class="event-card-link">View the schedule</span>
+                    </span>
+                </a>
+            </div>
+            <a href="https://bookwhen.com/mojomundi" target="_blank" rel="noopener" class="btn btn-secondary whats-on-all">See all events</a>
         </div>
     </section>
 
@@ -173,26 +188,26 @@
 
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
-                        <span>What is the MOJOMUNDI framework?</span>
+                        <span>What is the MOJO MUNDI framework?</span>
                         <span class="faq-icon" aria-hidden="true"></span>
                     </button>
                     <div class="faq-answer">
                         <div class="faq-answer-inner">
                             <p>MOJO MUNDI is a five step coaching method that starts with the ground (Reflection, Inner Peace) and moves to the spark (Courage, Power, Vision). We move through the steps in order to build steadiness before building strategy.</p>
-                            <p style="margin-top: 1rem;">Our work connects you with nature and the elements to ground the nervous system, helps to unlock the life force, chi or prana strength stored in the energetic body and always uplifts your spirits.</p>
+                            <p style="margin-top: 1rem;">My work connects you with nature and the elements to ground the nervous system, helps to unlock the life force, chi or prana strength stored in the energetic body and always uplifts your spirits.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
-                        <span>What does MOJOMUNDI mean?</span>
+                        <span>What does MOJO MUNDI mean?</span>
                         <span class="faq-icon" aria-hidden="true"></span>
                     </button>
                     <div class="faq-answer">
                         <div class="faq-answer-inner">
                             <p>MO is for movement and JO for Joanna. MOJO is the spark that fires up your power, potential and passion. MUNDI is Latin for the world, grounding us, keeping us safe, filling us with peaceful opportunity.</p>
-                            <p style="margin-top: 1rem;">MOJO is your signature vibration. MOJOMUNDI is an invitation to find and maintain your spark.</p>
+                            <p style="margin-top: 1rem;">MOJO is your signature vibration. MOJO MUNDI is an invitation to find and maintain your spark.</p>
                             <p style="margin-top: 1rem;">Inner peace for world peace begins within every body.</p>
                         </div>
                     </div>
@@ -200,17 +215,17 @@
 
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
-                        <span>What are the ethics of MOJOMUNDI?</span>
+                        <span>What are the ethics of MOJO MUNDI?</span>
                         <span class="faq-icon" aria-hidden="true"></span>
                     </button>
                     <div class="faq-answer">
                         <div class="faq-answer-inner">
-                            <p>We create safe spaces where confidentiality is fully respected, physical and psychological safety are paramount, and joy is our underlying philosophy.</p>
-                            <p style="margin-top: 1rem;">Our values are universal. We practice free expression, non-judgement and self determination. Kindness, care and compassion are our embodied mantras.</p>
-                            <p style="margin-top: 1rem;">We commit to continuous professional development to provide a fully transformative experience, equipping you to practice safely at home and share your learnings with family and friends.</p>
-                            <p style="margin-top: 1rem;">Our aim is to spread ripples of hope and joy, by sharing methods for deepening resilience and rest and techniques for calm, clarity and courage. We operate strictly within our scope of practice and provide referrals to qualified specialists when your needs exceed our expertise.</p>
-                            <p style="margin-top: 1rem;">MOJOMUNDI is a community of likeminded leaders, people who believe we have more in common than that which divides us, who strive to build a world of peace and love, who embody high vibrations, vitality and verve.</p>
-                            <p style="margin-top: 1rem;">We adhere to the Yoga Pros, formerly Yoga Alliance Professionals, Code of Practice. We hold ourselves accountable to our community and welcome open dialogue should our actions ever fall short of these principles.</p>
+                            <p>I create safe spaces where confidentiality is fully respected, physical and psychological safety are paramount, and joy is my underlying philosophy.</p>
+                            <p style="margin-top: 1rem;">My values are universal. I practice free expression, non-judgement and self determination. Kindness, care and compassion are my embodied mantras.</p>
+                            <p style="margin-top: 1rem;">I commit to continuous professional development to provide a fully transformative experience, equipping you to practice safely at home and share your learnings with family and friends.</p>
+                            <p style="margin-top: 1rem;">My aim is to spread ripples of hope and joy, by sharing methods for deepening resilience and rest and techniques for calm, clarity and courage. I operate strictly within my scope of practice and provide referrals to qualified specialists when your needs exceed my expertise.</p>
+                            <p style="margin-top: 1rem;">MOJO MUNDI is a community of likeminded leaders, people who believe we have more in common than that which divides us, who strive to build a world of peace and love, who embody high vibrations, vitality and verve.</p>
+                            <p style="margin-top: 1rem;">I adhere to the Yoga Pros, formerly Yoga Alliance Professionals, Code of Practice. I hold myself accountable to the MOJO MUNDI community and welcome open dialogue should my actions ever fall short of these principles.</p>
                         </div>
                     </div>
                 </div>
@@ -329,7 +344,7 @@
                     </button>
                     <div class="faq-answer">
                         <div class="faq-answer-inner">
-                            <p>See the <a href="#whats-on" class="plain-link" onclick="showPage('home'); setTimeout(function(){smoothScroll('whats-on')}, 50); return false;">What's On</a> schedule on the home page for upcoming classes, workshops and events, or if you prefer a private session, please send an email or book a call to discuss scheduling a meeting.</p>
+                            <p>See the <a href="/#whats-on" class="plain-link" onclick="showPage('home'); setTimeout(function(){smoothScroll('whats-on')}, 50); return false;">What's On</a> schedule on the home page for upcoming classes, workshops and events, or if you prefer a private session, please send an email or book a call to discuss scheduling a meeting.</p>
                         </div>
                     </div>
                 </div>
@@ -353,13 +368,12 @@
     </section>
 
     <div style="overflow: hidden; height: 55vw; max-height: 520px; min-height: 260px;">
-        <img src="images/awakening_bamboo_trees.jpeg" alt="Joanna Sullivan in a pink scarf looking up at tall bamboo in a forest" style="width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block;">
+        <img src="/.netlify/images?url=/images/graded/awakening_bamboo_trees.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/awakening_bamboo_trees.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/awakening_bamboo_trees.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/awakening_bamboo_trees.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/awakening_bamboo_trees.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/awakening_bamboo_trees.jpeg&amp;w=2000 2000w" sizes="100vw" loading="lazy" decoding="async" alt="Joanna Sullivan in a pink scarf looking up at tall bamboo in a forest" style="width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block;">
     </div>
 
     <!-- TESTIMONIALS — pull-quote on deep earth -->
     <section class="testimonials-section">
         <div class="wrap">
-            <span class="testimonials-heading">What people say</span>
             <div class="testimonials-stack">
                 <div class="testimonial-pullquote reveal">
                     <blockquote>Joanna, you are truly gifted. Your voice, the ways in which you combine the spiritual and physical, the atmosphere you create, ALL of it is just magical.</blockquote>
@@ -370,9 +384,20 @@
                     <p class="testimonial-attribution">Lena</p>
                 </div>
                 <div class="testimonial-pullquote reveal">
-                    <blockquote>Felt absolutely amazing, during and after the session! Totally deep relaxed but regenerated!</blockquote>
+                    <blockquote>Felt absolutely amazing, during and after the session! Totally relaxed but regenerated!</blockquote>
                     <p class="testimonial-attribution">Sabine</p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="home-closing-cta">
+        <div class="wrap reveal">
+            <h2 class="home-closing-title">Explore your power for peace</h2>
+            <div class="hero-cta home-closing-buttons">
+                <a href="/contact" data-page="contact" class="btn btn-primary btn-dark">Book a Call</a>
+                <a href="/offerings" data-page="offerings" class="btn btn-secondary">Explore Offerings</a>
             </div>
         </div>
     </section>
@@ -389,10 +414,10 @@
         <div class="journey-hero-inner">
             <div class="journey-hero-text">
                 <p class="journey-hero-title">My Journey</p>
-                <p class="journey-hero-body">Twenty years ago I founded Conscience Consulting, Brussels' first sustainability agency and today I'm offering life and leadership coaching and somatic practice to those in need because we cannot create the world we long for while depleted. Change requires us to change.</p>
+                <p class="journey-hero-body">Twenty years ago I founded Conscience Consulting, Brussels' first sustainability agency and today I'm offering life and leadership coaching and somatic practice to leaders and changemakers ready for what's next, because we cannot create the world we long for while depleted. Change requires us to change.</p>
             </div>
             <div class="journey-hero-portrait">
-                <img src="images/white_shirt_praying.jpeg" alt="Joanna Sullivan in white shirt hands in prayer">
+                <img src="/.netlify/images?url=/images/graded/white_shirt_praying.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/white_shirt_praying.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/white_shirt_praying.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/white_shirt_praying.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/white_shirt_praying.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/white_shirt_praying.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 50vw" fetchpriority="high" alt="Joanna Sullivan in white shirt hands in prayer">
             </div>
         </div>
     </section>
@@ -404,7 +429,7 @@
                 <p class="reveal" style="transition-delay:0.12s;">My awakening began on becoming a mother. My boys showed me that their future depended on respect for Mother Earth. My daughter alerted me to the injustice suffered by the Divine Feminine. I began to understand that all is interconnected, just as we are connected to nature.</p>
                 <p class="reveal" style="transition-delay:0.18s;">Like many women, after decades of caring for others, I found myself outgrowing relationships that no longer nourished me. I needed to remember who I was beneath all the doing.</p>
                 <div class="journey-story-image reveal" style="transition-delay:0.24s;">
-                    <img src="images/feather_girl.jpeg" alt="Joanna Sullivan with feathers in ceremony">
+                    <img src="/.netlify/images?url=/images/graded/feather_girl.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/feather_girl.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/feather_girl.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/feather_girl.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/feather_girl.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/feather_girl.jpeg&amp;w=2000 2000w" sizes="(max-width: 760px) 100vw, 680px" loading="lazy" decoding="async" alt="Joanna Sullivan with feathers in ceremony">
                 </div>
             </div>
         </div>
@@ -417,7 +442,7 @@
                 <p class="reveal" style="transition-delay:0.12s;">This desire to explore led me on a decade-long journey to the sacred sites of East and West: India and Egypt, Peru and Mexico, China and Japan and more. I studied Indigenous wisdom and somatic practices, discovering how to reconnect mind and body.</p>
                 <p class="reveal" style="transition-delay:0.18s;">I now realise that a huge impediment to progress lies in people's disconnection from themselves, from each other and from nature. Without inner peace, how can we strive for world peace?</p>
                 <div class="journey-story-image reveal" style="transition-delay:0.24s;">
-                    <img src="images/shawl_sitting.jpeg" alt="Joanna Sullivan sitting in shawl">
+                    <img src="/.netlify/images?url=/images/graded/shawl_sitting.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/shawl_sitting.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/shawl_sitting.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/shawl_sitting.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/shawl_sitting.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/shawl_sitting.jpeg&amp;w=2000 2000w" sizes="(max-width: 760px) 100vw, 680px" loading="lazy" decoding="async" alt="Joanna Sullivan sitting in shawl">
                 </div>
             </div>
         </div>
@@ -426,10 +451,10 @@
     <!-- CONSCIENCIA — dark editorial -->
     <section class="journey-consciencia">
         <div class="journey-consciencia-inner">
-            <h2 class="journey-consciencia-h2 reveal">MOJOMUNDI</h2>
-            <p class="journey-consciencia-body reveal" style="transition-delay:0.24s;">My contribution is MOJOMUNDI, a movement towards joy. I help people regain vitality and clarity by working with the mind and the energetic body. The <a href="/offerings#somatic-integration" class="plain-link" onclick="goToOffer('somatic-integration'); return false;">Elemental Reset</a> settles the nervous system and relights your fire, so peace, joy and connection return. <a href="/offerings#life-leadership-reset" class="plain-link" onclick="goToOffer('life-leadership-reset'); return false;">The Life Leadership Reset</a> coaching turns that steadiness into decisions you can trust and a life path you believe in. Together they reconnect you to your deepest wisdom, and to a place of authentic power where you feel calm, clear and courageous.</p>
+            <h2 class="journey-consciencia-h2 reveal">MOJO MUNDI</h2>
+            <p class="journey-consciencia-body reveal" style="transition-delay:0.24s;">My contribution is MOJO MUNDI, a movement towards joy. I help people regain vitality and clarity by working with the mind and the energetic body. The <a href="/offerings#somatic-integration" class="plain-link" onclick="goToOffer('somatic-integration'); return false;">Elemental Reset</a> settles the nervous system and relights your fire, so peace, joy and connection return. <a href="/offerings#life-leadership-reset" class="plain-link" onclick="goToOffer('life-leadership-reset'); return false;">The Life Leadership Reset</a> coaching turns that steadiness into decisions you can trust and a life path you believe in. Together they reconnect you to your deepest wisdom, and to a place of authentic power where you feel calm, clear and courageous.</p>
             <div class="journey-cta reveal" style="transition-delay:0.36s;">
-                <a onclick="showPage('offerings')" class="btn btn-primary">Explore Offerings</a>
+                <a href="/offerings" data-page="offerings" class="btn btn-primary">Explore Offerings</a>
             </div>
         </div>
     </section>
@@ -463,13 +488,13 @@
         <div class="wrap">
             <div class="offerings-intro-grid reveal">
                 <div class="offerings-intro-portrait">
-                    <img src="images/studio_portrait_black.jpeg" alt="Joanna Sullivan in black, smiling over her shoulder against a white background">
+                    <img class="photo-on-white" src="/.netlify/images?url=/images/natural/studio_portrait_black.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/natural/studio_portrait_black.jpeg&amp;w=480 480w, /.netlify/images?url=/images/natural/studio_portrait_black.jpeg&amp;w=800 800w, /.netlify/images?url=/images/natural/studio_portrait_black.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/natural/studio_portrait_black.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/natural/studio_portrait_black.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy" decoding="async" alt="Joanna Sullivan in black, smiling over her shoulder against a white background">
                 </div>
                 <div class="offerings-intro-text">
                     <span class="hero-eyebrow">Your Life Path is Evolving</span>
                     <p>I create a safe space for you to step away from everyday noise and reconnect with mind, body and spirit. Whether you are leading through change, facing a major turning point or simply looking for steadier ground, this is your space to strengthen resilience in your relationships and step onto a new path with clarity and intention.</p>
                     <div class="offering-card-cta-row">
-                        <a onclick="showPage('contact')" class="btn btn-primary btn-dark">Book a Call</a>
+                        <a href="/contact" data-page="contact" class="btn btn-primary btn-dark">Book a Call</a>
                         <a href="https://bookwhen.com/inconsciousmovement" target="_blank" rel="noopener" class="btn btn-secondary">What's On</a>
                     </div>
                 </div>
@@ -497,11 +522,11 @@
                 </div>
                 <div class="offering-card-cta offering-card-cta-row">
                     <a href="https://bookwhen.com/inconsciousmovement" target="_blank" rel="noopener" class="btn btn-secondary">What's On</a>
-                    <a onclick="showPage('contact')" class="btn btn-primary btn-dark">Book a Call</a>
+                    <a href="/contact" data-page="contact" class="btn btn-primary btn-dark">Book a Call</a>
                 </div>
             </div>
             <div class="offering-card-image">
-                <img src="images/forest_drumming.jpeg" alt="Joanna Sullivan playing a frame drum among tall forest trees" style="object-position: center 60%;">
+                <img src="/.netlify/images?url=/images/graded/forest_drumming.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/forest_drumming.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/forest_drumming.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/forest_drumming.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/forest_drumming.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/forest_drumming.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy" decoding="async" alt="Joanna Sullivan playing a frame drum among tall forest trees" style="object-position: center 60%;">
             </div>
         </div>
     </section>
@@ -534,21 +559,82 @@
                 </div>
                 <div class="offering-card-cta offering-card-cta-row">
                     <a href="https://bookwhen.com/inconsciousmovement" target="_blank" rel="noopener" class="btn btn-secondary">What's On</a>
-                    <a onclick="showPage('contact')" class="btn btn-primary btn-dark">Book a Call</a>
+                    <a href="/contact" data-page="contact" class="btn btn-primary btn-dark">Book a Call</a>
                 </div>
             </div>
             <div class="offering-card-image">
-                <img src="images/forest_arms_raised.jpeg" alt="Joanna Sullivan standing with arms raised among tall forest trees" style="object-position: center 70%;">
+                <img src="/.netlify/images?url=/images/graded/forest_arms_raised.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/forest_arms_raised.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/forest_arms_raised.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/forest_arms_raised.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/forest_arms_raised.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/forest_arms_raised.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy" decoding="async" alt="Joanna Sullivan standing with arms raised among tall forest trees" style="object-position: center 70%;">
             </div>
         </div>
     </section>
 
-    <!-- THE MOJOMUNDI METHOD -->
+    <!-- THE MOJO MUNDI METHOD -->
     <section class="method-box-section" id="five-step-method">
         <div class="wrap">
             <div class="method-box reveal">
-                <h3 class="offering-card-name">The MOJOMUNDI Method</h3>
+                <span class="method-box-label">The signature method</span>
+                <h3 class="method-box-title">The MOJO MUNDI Method</h3>
                 <p>Five steps, drawn from 20 years of coaching leaders, that take you from stepping out of the noise to leading with clarity and joy. We begin with the ground (Mundi): reflection and calm. Then we build the spark (Mojo): courage, vitality and direction. Each step has an action and the quality it builds, and we move through them at your pace.</p>
+            </div>
+            <div class="method-graphic reveal">
+                <div class="method-graphic-visual">
+                    <svg class="method-spiral" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-300 -300 600 600" role="img" aria-labelledby="method-spiral-title">
+                        <title id="method-spiral-title">The MOJO MUNDI Method: five steps rising in a spiral from Restore at the centre to Rise on the outside</title>
+                        <defs>
+                            <path id="mm-top-2" d="M-114.64 -41.73A122 122 0 0 1 114.64 -41.73"/>
+                            <path id="mm-bot-2" d="M-114.64 41.73A122 122 0 0 0 114.64 41.73"/>
+                            <path id="mm-top-3" d="M-157.87 -57.46A168 168 0 0 1 157.87 -57.46"/>
+                            <path id="mm-bot-3" d="M-157.87 57.46A168 168 0 0 0 157.87 57.46"/>
+                            <path id="mm-top-4" d="M-201.09 -73.19A214 214 0 0 1 201.09 -73.19"/>
+                            <path id="mm-bot-4" d="M-201.09 73.19A214 214 0 0 0 201.09 73.19"/>
+                            <path id="mm-top-5" d="M-244.32 -88.93A260 260 0 0 1 244.32 -88.93"/>
+                            <path id="mm-bot-5" d="M-244.32 88.93A260 260 0 0 0 244.32 88.93"/>
+                        </defs>
+                        <g class="method-ring is-active" data-step="1"><circle r="96"/>
+                            <text class="method-ring-num" dy="0.35em" y="-26">01</text>
+                            <text class="method-ring-name" dy="0.35em" y="6">RESTORE</text>
+                            <text class="method-ring-quality" dy="0.35em" y="34">Peace</text></g>
+                        <g class="method-ring" data-step="2"><path class="method-ring-band" d="M121.83 -6.38A122 122 0 1 1 110.57 -51.56" stroke-width="38"/>
+                            <text class="method-ring-name" dy="4.5"><textPath href="#mm-top-2" xlink:href="#mm-top-2" startOffset="50%">02 · REPLENISH</textPath></text>
+                            <text class="method-ring-quality" dy="5"><textPath href="#mm-bot-2" xlink:href="#mm-bot-2" startOffset="50%">Vitality · Resilience</textPath></text></g>
+                        <g class="method-ring" data-step="3"><path class="method-ring-band" d="M167.08 17.56A168 168 0 1 1 161.49 -46.31" stroke-width="38"/>
+                            <text class="method-ring-name" dy="4.5"><textPath href="#mm-top-3" xlink:href="#mm-top-3" startOffset="50%">03 · RECONNECT</textPath></text>
+                            <text class="method-ring-quality" dy="5"><textPath href="#mm-bot-3" xlink:href="#mm-bot-3" startOffset="50%">Connection · Joy</textPath></text></g>
+                        <g class="method-ring" data-step="4"><path class="method-ring-band" d="M206.71 55.39A214 214 0 1 1 212.4 -26.08" stroke-width="38"/>
+                            <text class="method-ring-name" dy="4.5"><textPath href="#mm-top-4" xlink:href="#mm-top-4" startOffset="50%">04 · REDISCOVER</textPath></text>
+                            <text class="method-ring-quality" dy="5"><textPath href="#mm-bot-4" xlink:href="#mm-bot-4" startOffset="50%">Soul · Clarity</textPath></text></g>
+                        <g class="method-ring" data-step="5"><path class="method-ring-band" d="M237.52 105.75A260 260 0 1 1 259.84 9.07" stroke-width="38"/>
+                            <text class="method-ring-name" dy="4.5"><textPath href="#mm-top-5" xlink:href="#mm-top-5" startOffset="50%">05 · RISE</textPath></text>
+                            <text class="method-ring-quality" dy="5"><textPath href="#mm-bot-5" xlink:href="#mm-bot-5" startOffset="50%">Meaning · Direction</textPath></text></g>
+                    </svg>
+                </div>
+                <ol class="method-steps" aria-label="The five steps of the MOJO MUNDI Method">
+                        <li class="method-step is-active" data-step="1" tabindex="0">
+                            <span class="method-step-label">Step 01 · Body and nervous system</span>
+                            <span class="method-step-name">Restore</span>
+                            <span class="method-step-learn"><span><strong>Peace</strong> calm, self-awareness, emotional regulation, safety</span></span>
+                        </li>
+                        <li class="method-step" data-step="2" tabindex="0">
+                            <span class="method-step-label">Step 02 · Strength</span>
+                            <span class="method-step-name">Replenish</span>
+                            <span class="method-step-learn"><span><strong>Vitality</strong> embodiment, presence, confidence</span><span><strong>Resilience</strong> hope, balance, stability, agility</span></span>
+                        </li>
+                        <li class="method-step" data-step="3" tabindex="0">
+                            <span class="method-step-label">Step 03 · Heart and humanity</span>
+                            <span class="method-step-name">Reconnect</span>
+                            <span class="method-step-learn"><span><strong>Connection</strong> empathy, trust, emotional intelligence</span><span><strong>Joy</strong> creative flow, play, freedom, spark</span></span>
+                        </li>
+                        <li class="method-step" data-step="4" tabindex="0">
+                            <span class="method-step-label">Step 04 · Mind and Self</span>
+                            <span class="method-step-name">Rediscover</span>
+                            <span class="method-step-learn"><span><strong>Soul</strong> identity, integrity, values, authenticity</span><span><strong>Clarity</strong> intuition, wisdom, discernment, critical and systems thinking</span></span>
+                        </li>
+                        <li class="method-step" data-step="5" tabindex="0">
+                            <span class="method-step-label">Step 05 · Purpose and action</span>
+                            <span class="method-step-name">Rise</span>
+                            <span class="method-step-learn"><span><strong>Meaning</strong> contribution, integrity, courage, community</span><span><strong>Direction</strong> focus, vision, strategy, will</span></span>
+                        </li>
+                </ol>
             </div>
         </div>
     </section>
@@ -568,22 +654,22 @@
         </div>
     </section>
 
-    <!-- SERVICE 5: Transformation Retreats -->
+    <!-- SERVICE 5: Restorative Retreats -->
     <section class="offering-card" id="transformation-retreats">
         <div class="offering-card-inner wrap reveal">
             <div class="offering-card-body">
-                <h3 class="offering-card-name">Transformation Retreats</h3>
+                <h3 class="offering-card-name">Restorative Retreats</h3>
                 <p class="offering-card-tagline">Step away to come home to yourself.</p>
                 <div class="offering-card-meta">
                     <p><span class="offering-meta-label">Who it's for</span>Those ready for immersive, half-day, single-day or multi-day transformation in beautiful locations.</p>
                     <p><span class="offering-meta-label">What it includes</span>Deep relaxation, soul rest and energetic reset in intimate curated settings surrounded by beautiful nature.</p>
                 </div>
                 <div class="offering-card-cta">
-                    <a onclick="showPage('retreats')" class="btn btn-primary">Explore Retreats</a>
+                    <a href="/retreats" data-page="retreats" class="btn btn-primary">Explore Retreats</a>
                 </div>
             </div>
             <div class="offering-card-image">
-                <img src="images/retreat_group_drums.jpeg" alt="A smiling retreat group holding frame drums under a sail shade at sunset" style="object-position: center bottom;">
+                <img src="/.netlify/images?url=/images/graded/retreat_group_drums.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/retreat_group_drums.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/retreat_group_drums.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/retreat_group_drums.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/retreat_group_drums.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/retreat_group_drums.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy" decoding="async" alt="A smiling retreat group holding frame drums under a sail shade at sunset" style="object-position: center bottom;">
             </div>
         </div>
     </section>
@@ -597,14 +683,14 @@
     <!-- HERO -->
     <section class="retreats-hero">
         <div class="retreats-hero-inner">
-            <h1 class="retreats-hero-h1 reveal">Transformation Retreats</h1>
+            <h1 class="retreats-hero-h1 reveal">Restorative Retreats</h1>
             <p class="retreats-hero-sub reveal" style="transition-delay:0.24s;">Deep rest in sacred spaces</p>
         </div>
     </section>
 
     <!-- IMAGE DIVIDER -->
     <div class="journey-divider">
-        <img src="images/retreat_yoga_room_mats.jpeg" alt="Outdoor yoga room with mats">
+        <img src="/.netlify/images?url=/images/graded/retreat_yoga_room_mats.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/retreat_yoga_room_mats.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/retreat_yoga_room_mats.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/retreat_yoga_room_mats.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/retreat_yoga_room_mats.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/retreat_yoga_room_mats.jpeg&amp;w=2000 2000w" sizes="100vw" loading="lazy" decoding="async" alt="Outdoor yoga room with mats">
     </div>
 
     <!-- INTRO -->
@@ -620,7 +706,7 @@
 
     <!-- IMAGE DIVIDER -->
     <div class="journey-divider">
-        <img src="images/moss_and_tree_landscape.jpeg" alt="Moss and tree landscape">
+        <img src="/.netlify/images?url=/images/graded/moss_and_tree_landscape.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/moss_and_tree_landscape.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/moss_and_tree_landscape.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/moss_and_tree_landscape.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/moss_and_tree_landscape.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/moss_and_tree_landscape.jpeg&amp;w=2000 2000w" sizes="100vw" loading="lazy" decoding="async" alt="Moss and tree landscape">
     </div>
 
     <!-- IBIZA RETREAT -->
@@ -638,10 +724,10 @@
             </div>
 
             <div class="retreats-ibiza-image reveal" style="transition-delay:0.24s;">
-                <img src="images/high_tree_sea.jpeg" alt="View from high up through trees to the sea">
+                <img src="/.netlify/images?url=/images/graded/high_tree_sea.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/high_tree_sea.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/high_tree_sea.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/high_tree_sea.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/high_tree_sea.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/high_tree_sea.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy" decoding="async" alt="View from high up through trees to the sea">
             </div>
             <div class="retreats-ibiza-image reveal" style="transition-delay:0.28s;">
-                <img src="images/sea_golden.jpeg" alt="Sea in golden light">
+                <img src="/.netlify/images?url=/images/graded/sea_golden.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/sea_golden.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/sea_golden.jpeg&amp;w=800 800w, /.netlify/images?url=/images/graded/sea_golden.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/graded/sea_golden.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/graded/sea_golden.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy" decoding="async" alt="Sea in golden light">
             </div>
 
             <div class="retreats-ibiza-body">
@@ -657,19 +743,19 @@
             <!-- IBIZA PHOTO GALLERY -->
             <div style="margin: 2.5rem 0;">
                 <div class="ibiza-gallery reveal" style="transition-delay:0.16s;">
-                    <img src="images/ibiza_1.jpeg" alt="Ibiza retreat" onclick="openLightbox(this)">
-                    <img src="images/ibiza_2.jpeg" alt="Ibiza retreat" onclick="openLightbox(this)">
-                    <img src="images/ibiza_3.jpeg" alt="Ibiza retreat" onclick="openLightbox(this)">
-                    <img src="images/ibiza_4.jpeg" alt="Ibiza retreat" onclick="openLightbox(this)">
-                    <img src="images/ibiza_5.jpeg" alt="Ibiza retreat" onclick="openLightbox(this)">
-                    <img src="images/ibiza_6.jpeg" alt="Ibiza retreat" onclick="openLightbox(this)">
-                    <img src="images/ibiza_7.jpeg" alt="Ibiza retreat" onclick="openLightbox(this)">
-                    <img src="images/ibiza_8.jpeg" alt="Ibiza retreat" onclick="openLightbox(this)">
+                    <img src="/.netlify/images?url=/images/graded/ibiza_1.jpeg&amp;w=480" srcset="/.netlify/images?url=/images/graded/ibiza_1.jpeg&amp;w=320 320w, /.netlify/images?url=/images/graded/ibiza_1.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/ibiza_1.jpeg&amp;w=720 720w, /.netlify/images?url=/images/graded/ibiza_1.jpeg&amp;w=960 960w" sizes="(max-width: 600px) 50vw, 25vw" data-full="/.netlify/images?url=/images/graded/ibiza_1.jpeg&amp;w=2000" loading="lazy" decoding="async" alt="Ibiza retreat" onclick="openLightbox(this)">
+                    <img src="/.netlify/images?url=/images/graded/ibiza_2.jpeg&amp;w=480" srcset="/.netlify/images?url=/images/graded/ibiza_2.jpeg&amp;w=320 320w, /.netlify/images?url=/images/graded/ibiza_2.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/ibiza_2.jpeg&amp;w=720 720w, /.netlify/images?url=/images/graded/ibiza_2.jpeg&amp;w=960 960w" sizes="(max-width: 600px) 50vw, 25vw" data-full="/.netlify/images?url=/images/graded/ibiza_2.jpeg&amp;w=2000" loading="lazy" decoding="async" alt="Ibiza retreat" onclick="openLightbox(this)">
+                    <img src="/.netlify/images?url=/images/graded/ibiza_3.jpeg&amp;w=480" srcset="/.netlify/images?url=/images/graded/ibiza_3.jpeg&amp;w=320 320w, /.netlify/images?url=/images/graded/ibiza_3.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/ibiza_3.jpeg&amp;w=720 720w, /.netlify/images?url=/images/graded/ibiza_3.jpeg&amp;w=960 960w" sizes="(max-width: 600px) 50vw, 25vw" data-full="/.netlify/images?url=/images/graded/ibiza_3.jpeg&amp;w=2000" loading="lazy" decoding="async" alt="Ibiza retreat" onclick="openLightbox(this)">
+                    <img src="/.netlify/images?url=/images/graded/ibiza_4.jpeg&amp;w=480" srcset="/.netlify/images?url=/images/graded/ibiza_4.jpeg&amp;w=320 320w, /.netlify/images?url=/images/graded/ibiza_4.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/ibiza_4.jpeg&amp;w=720 720w, /.netlify/images?url=/images/graded/ibiza_4.jpeg&amp;w=960 960w" sizes="(max-width: 600px) 50vw, 25vw" data-full="/.netlify/images?url=/images/graded/ibiza_4.jpeg&amp;w=2000" loading="lazy" decoding="async" alt="Ibiza retreat" onclick="openLightbox(this)">
+                    <img src="/.netlify/images?url=/images/graded/ibiza_5.jpeg&amp;w=480" srcset="/.netlify/images?url=/images/graded/ibiza_5.jpeg&amp;w=320 320w, /.netlify/images?url=/images/graded/ibiza_5.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/ibiza_5.jpeg&amp;w=720 720w, /.netlify/images?url=/images/graded/ibiza_5.jpeg&amp;w=960 960w" sizes="(max-width: 600px) 50vw, 25vw" data-full="/.netlify/images?url=/images/graded/ibiza_5.jpeg&amp;w=2000" loading="lazy" decoding="async" alt="Ibiza retreat" onclick="openLightbox(this)">
+                    <img src="/.netlify/images?url=/images/graded/ibiza_6.jpeg&amp;w=480" srcset="/.netlify/images?url=/images/graded/ibiza_6.jpeg&amp;w=320 320w, /.netlify/images?url=/images/graded/ibiza_6.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/ibiza_6.jpeg&amp;w=720 720w, /.netlify/images?url=/images/graded/ibiza_6.jpeg&amp;w=960 960w" sizes="(max-width: 600px) 50vw, 25vw" data-full="/.netlify/images?url=/images/graded/ibiza_6.jpeg&amp;w=2000" loading="lazy" decoding="async" alt="Ibiza retreat" onclick="openLightbox(this)">
+                    <img src="/.netlify/images?url=/images/graded/ibiza_7.jpeg&amp;w=480" srcset="/.netlify/images?url=/images/graded/ibiza_7.jpeg&amp;w=320 320w, /.netlify/images?url=/images/graded/ibiza_7.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/ibiza_7.jpeg&amp;w=720 720w, /.netlify/images?url=/images/graded/ibiza_7.jpeg&amp;w=960 960w" sizes="(max-width: 600px) 50vw, 25vw" data-full="/.netlify/images?url=/images/graded/ibiza_7.jpeg&amp;w=2000" loading="lazy" decoding="async" alt="Ibiza retreat" onclick="openLightbox(this)">
+                    <img src="/.netlify/images?url=/images/graded/ibiza_8.jpeg&amp;w=480" srcset="/.netlify/images?url=/images/graded/ibiza_8.jpeg&amp;w=320 320w, /.netlify/images?url=/images/graded/ibiza_8.jpeg&amp;w=480 480w, /.netlify/images?url=/images/graded/ibiza_8.jpeg&amp;w=720 720w, /.netlify/images?url=/images/graded/ibiza_8.jpeg&amp;w=960 960w" sizes="(max-width: 600px) 50vw, 25vw" data-full="/.netlify/images?url=/images/graded/ibiza_8.jpeg&amp;w=2000" loading="lazy" decoding="async" alt="Ibiza retreat" onclick="openLightbox(this)">
                 </div>
             </div>
 
             <div class="retreats-ibiza-cta reveal" style="transition-delay:0.2s;">
-                <a onclick="showPage('contact')" class="btn btn-primary">I want a Retreat with Jo</a>
+                <a href="/contact" data-page="contact" class="btn btn-primary">I'm interested in a retreat</a>
             </div>
 
         </div>
@@ -691,7 +777,7 @@
     <section class="book-intro">
         <div class="book-grid reveal">
             <div class="book-intro-cover">
-                <img src="images/book_cover.jpeg" alt="Women Leading Sustainability: The Feminine Shift — book cover">
+                <img src="/.netlify/images?url=/images/book_cover.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/book_cover.jpeg&amp;w=480 480w, /.netlify/images?url=/images/book_cover.jpeg&amp;w=800 800w, /.netlify/images?url=/images/book_cover.jpeg&amp;w=1200 1200w, /.netlify/images?url=/images/book_cover.jpeg&amp;w=1600 1600w, /.netlify/images?url=/images/book_cover.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy" decoding="async" alt="Women Leading Sustainability: The Feminine Shift — book cover">
             </div>
             <div class="book-intro-text">
                 <p>Read about the women leading sustainability 'method' of leadership, which if applied across sectors and genders, can lead to more decision making based on systems thinking, connectedness and empathy. If we tap into these strengths, we can all become more effective leaders. I teach this method of leadership within The Life Leadership Reset coaching practice.</p>
@@ -707,7 +793,7 @@
             <div class="testimonials-stack">
                 <div class="testimonial-pullquote reveal">
                     <blockquote>A powerful reframing of leadership. The Feminine Shift shows us why feminine values, like empathy, resilience and systems thinking, aren't 'soft' skills, but leadership essentials for climate action and beyond. This book is a spark for the leadership transformation our times demand.</blockquote>
-                    <p class="testimonial-attribution">Sevim Aktas, Policy Officer, DG CLIMA European Commission</p>
+                    <p class="testimonial-attribution">Sevim Aktas, Policy Officer, European Commission</p>
                 </div>
                 <div class="testimonial-pullquote reveal">
                     <blockquote>Celebrating impactful women is essential as a reminder of what the European project could and should be to face twenty-first-century challenges.</blockquote>
@@ -715,15 +801,11 @@
                 </div>
                 <div class="testimonial-pullquote reveal">
                     <blockquote>A compelling call to policymakers and business leaders to embrace inclusive leadership, and foster meaningful, lasting change across organisations and society.</blockquote>
-                    <p class="testimonial-attribution">Erika Mink-Zaghloul, Head of Government Affairs, thyssenkrupp Steel Europe AG</p>
+                    <p class="testimonial-attribution">Erika Mink-Zaghloul, Head of Government Affairs, thyssenkrupp Steel Europe</p>
                 </div>
                 <div class="testimonial-pullquote reveal">
                     <blockquote>In a world that's constantly shifting, it feels more important than ever to stay grounded in human values and lead with purpose. I'm inspired by the women in this book who continue to drive change with heart, integrity and vision.</blockquote>
                     <p class="testimonial-attribution">Cecilia McAleavey, Vice President Global Public Affairs, Oatly</p>
-                </div>
-                <div class="testimonial-pullquote reveal">
-                    <blockquote>Trump and Elon Musk put on full display how destructive leadership can be when dominated only by masculine traits. Joanna's book offers a powerful alternative. It is a guide for men ready to evolve, listen and learn from the wisdom of feminine intelligence: empathy, collaboration and intuition.</blockquote>
-                    <p class="testimonial-attribution">Jonathan Barth, Co-Founder, ZOE Institute for Future-Fit Economies; Senior Advisor, Cambridge Institute for Sustainability Leadership</p>
                 </div>
             </div>
         </div>
@@ -747,67 +829,86 @@
         </div>
     </section>
 
-    <!-- FEMININE SHIFT PHOTO GALLERY: portrait, then landscape, then event photos -->
+    <!-- FEMININE SHIFT PHOTO GALLERY: two editorial groups. Each opens with a
+         lead image, then a staggered two-column selection; "View all" opens
+         every photo of that event in the lightbox. -->
     <section class="book-gallery">
-        <div class="wrap" data-gallery>
-            <div class="ibiza-gallery book-gallery-grid book-gallery-portrait reveal" style="transition-delay:0.16s;">
-                    <img src="images/feminine_shift_p01.jpeg" alt="The Feminine Shift, photo 1" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p02.jpeg" alt="The Feminine Shift, photo 2" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p03.jpeg" alt="The Feminine Shift, photo 3" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p04.jpeg" alt="The Feminine Shift, photo 4" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p05.jpeg" alt="The Feminine Shift, photo 5" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p06.jpeg" alt="The Feminine Shift, photo 6" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p07.jpeg" alt="The Feminine Shift, photo 7" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p08.jpeg" alt="The Feminine Shift, photo 8" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p09.jpeg" alt="The Feminine Shift, photo 9" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p10.jpeg" alt="The Feminine Shift, photo 10" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p11.jpeg" alt="The Feminine Shift, photo 11" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p12.jpeg" alt="The Feminine Shift, photo 12" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p13.jpeg" alt="The Feminine Shift, photo 13" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p14.jpeg" alt="The Feminine Shift, photo 14" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p15.jpeg" alt="The Feminine Shift, photo 15" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p16.jpeg" alt="The Feminine Shift, photo 16" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p17.jpeg" alt="The Feminine Shift, photo 17" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p18.jpeg" alt="The Feminine Shift, photo 18" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p19.jpeg" alt="The Feminine Shift, photo 19" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p20.jpeg" alt="The Feminine Shift, photo 20" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p21.jpeg" alt="The Feminine Shift, photo 21" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p22.jpeg" alt="The Feminine Shift, photo 22" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p23.jpeg" alt="The Feminine Shift, photo 23" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p24.jpeg" alt="The Feminine Shift, photo 24" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p25.jpeg" alt="The Feminine Shift, photo 25" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p26.jpeg" alt="The Feminine Shift, photo 26" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p27.jpeg" alt="The Feminine Shift, photo 27" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p28.jpeg" alt="The Feminine Shift, photo 28" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p29.jpeg" alt="The Feminine Shift, photo 29" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_p30.jpeg" alt="The Feminine Shift, photo 30" loading="lazy" onclick="openLightbox(this)">
+        <div class="wrap">
+            <div class="fs-group" data-gallery>
+                <div class="fs-head reveal">
+                    <figure class="fs-lead"><img src="/.netlify/images?url=/images/graded/feminine_shift_p01.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/feminine_shift_p01.jpeg&amp;w=640 640w, /.netlify/images?url=/images/graded/feminine_shift_p01.jpeg&amp;w=960 960w, /.netlify/images?url=/images/graded/feminine_shift_p01.jpeg&amp;w=1400 1400w, /.netlify/images?url=/images/graded/feminine_shift_p01.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 640px" data-full="/.netlify/images?url=/images/graded/feminine_shift_p01.jpeg&amp;w=2000" loading="lazy" decoding="async" alt="Joanna Sullivan in a gold dress, seated by the window with the book beside her" onclick="openLightbox(this)"></figure>
+                    <div class="fs-caption">
+                        <span class="fs-caption-label">The Feminine Shift</span>
+                        <h3 class="fs-caption-title">Book launch, Brussels, 2026</h3>
+                        <button type="button" class="btn btn-secondary fs-view-all" onclick="openLightbox(this.closest('[data-gallery]').querySelector('[data-full]'))">View all 42 photos</button>
+                    </div>
+                </div>
+                <div class="fs-more" hidden>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p02.jpeg&amp;w=2000" data-alt="The packed room at the book launch"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l11.jpeg&amp;w=2000" data-alt="Joanna signing copies of the book"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_e07.jpeg&amp;w=2000" data-alt="In conversation on stage at the launch"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p16.jpeg&amp;w=2000" data-alt="Joanna with a guest holding the book"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p25.jpeg&amp;w=2000" data-alt="A guest holding up the book"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_e04.jpeg&amp;w=2000" data-alt="In conversation on stage at the launch"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p18.jpeg&amp;w=2000" data-alt="Joanna with two guests holding the book"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p12.jpeg&amp;w=2000" data-alt="Joanna seated on the sofa in front of the botanical mural"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l12.jpeg&amp;w=2000" data-alt="Joanna with guests and the book"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p21.jpeg&amp;w=2000" data-alt="Joanna with flowers at the launch"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_e01.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_e02.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_e03.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_e05.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_e06b.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_e08.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_e09.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l10.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p03.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p04.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p05.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p06.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p07.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p08.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p09.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p10.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p11.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p13.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p14.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p15.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p17.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p19.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p20.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p22.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p23.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p24.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p26.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p27.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p28.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p29.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_p30.jpeg&amp;w=2000" data-alt="Book launch, Brussels, 2026"></span>
+                </div>
             </div>
-            <div class="ibiza-gallery book-gallery-grid book-gallery-landscape reveal" style="transition-delay:0.16s;">
-                    <img src="images/feminine_shift_l01.jpeg" alt="The Feminine Shift, photo 31" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l02.jpeg" alt="The Feminine Shift, photo 32" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l03.jpeg" alt="The Feminine Shift, photo 33" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l04.jpeg" alt="The Feminine Shift, photo 34" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l05.jpeg" alt="The Feminine Shift, photo 35" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l06.jpeg" alt="The Feminine Shift, photo 36" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l07.jpeg" alt="The Feminine Shift, photo 37" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l08.jpeg" alt="The Feminine Shift, photo 38" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l09.jpeg" alt="The Feminine Shift, photo 39" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l10.jpeg" alt="The Feminine Shift, photo 40" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l11.jpeg" alt="The Feminine Shift, photo 41" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l12.jpeg" alt="The Feminine Shift, photo 42" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l13.jpeg" alt="The Feminine Shift, photo 43" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_l14.jpeg" alt="The Feminine Shift, photo 44" loading="lazy" onclick="openLightbox(this)">
-            </div>
-            <div class="ibiza-gallery book-gallery-grid book-gallery-event reveal" style="transition-delay:0.16s;">
-                    <img src="images/feminine_shift_e01.jpeg" alt="The Feminine Shift, photo 45" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_e02.jpeg" alt="The Feminine Shift, photo 46" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_e03.jpeg" alt="The Feminine Shift, photo 47" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_e04.jpeg" alt="The Feminine Shift, photo 48" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_e05.jpeg" alt="The Feminine Shift, photo 49" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_e06b.jpeg" alt="The Feminine Shift, photo 50" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_e07.jpeg" alt="The Feminine Shift, photo 51" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_e08.jpeg" alt="The Feminine Shift, photo 52" loading="lazy" onclick="openLightbox(this)">
-                    <img src="images/feminine_shift_e09.jpeg" alt="The Feminine Shift, photo 53" loading="lazy" onclick="openLightbox(this)">
+
+            <div class="fs-group fs-group--wide" data-gallery>
+                <div class="fs-head reveal">
+                    <figure class="fs-lead"><img src="/.netlify/images?url=/images/graded/feminine_shift_l04_crop.jpeg&amp;w=1200" srcset="/.netlify/images?url=/images/graded/feminine_shift_l04_crop.jpeg&amp;w=640 640w, /.netlify/images?url=/images/graded/feminine_shift_l04_crop.jpeg&amp;w=960 960w, /.netlify/images?url=/images/graded/feminine_shift_l04_crop.jpeg&amp;w=1400 1400w, /.netlify/images?url=/images/graded/feminine_shift_l04_crop.jpeg&amp;w=2000 2000w" sizes="(max-width: 900px) 100vw, 1100px" data-full="/.netlify/images?url=/images/graded/feminine_shift_l04_crop.jpeg&amp;w=2000" loading="lazy" decoding="async" alt="A row of women at the pre launch party with Joanna in a blue dress in the centre" onclick="openLightbox(this)"></figure>
+                    <div class="fs-caption">
+                        <span class="fs-caption-label">The Feminine Shift</span>
+                        <h3 class="fs-caption-title">Pre launch party, Brussels, 2025</h3>
+                        <button type="button" class="btn btn-secondary fs-view-all" onclick="openLightbox(this.closest('[data-gallery]').querySelector('[data-full]'))">View all 11 photos</button>
+                    </div>
+                </div>
+                <div class="fs-more" hidden>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l08.jpeg&amp;w=2000" data-alt="Joanna with a guest in red"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l01.jpeg&amp;w=2000" data-alt="Joanna with two guests, one in a headscarf"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l05.jpeg&amp;w=2000" data-alt="Joanna with two guests"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l13.jpeg&amp;w=2000" data-alt="Joanna in a blue dress making a speech"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l02.jpeg&amp;w=2000" data-alt="Pre launch party, Brussels, 2025"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l03.jpeg&amp;w=2000" data-alt="Pre launch party, Brussels, 2025"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l06.jpeg&amp;w=2000" data-alt="Pre launch party, Brussels, 2025"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l07.jpeg&amp;w=2000" data-alt="Pre launch party, Brussels, 2025"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l09.jpeg&amp;w=2000" data-alt="Pre launch party, Brussels, 2025"></span>
+                <span data-full="/.netlify/images?url=/images/graded/feminine_shift_l14.jpeg&amp;w=2000" data-alt="Pre launch party, Brussels, 2025"></span>
+                </div>
             </div>
         </div>
     </section>
@@ -821,7 +922,7 @@
     <section class="contact-hero">
         <div class="contact-hero-inner reveal">
             <span class="hero-eyebrow">Find Your Mojo</span>
-            <h1 class="contact-hero-h1">Let's connect</h1>
+            <h1 class="contact-hero-h1">Let's <span class="spark-word">connect</span></h1>
             <p class="contact-hero-sub">Complete the form below to book a call or get an email response</p>
             <div class="offering-card-cta-row contact-social-buttons">
                 <a href="https://instagram.com/mojomundi" target="_blank" rel="noopener" class="btn btn-secondary">Instagram</a>
@@ -875,7 +976,7 @@
                     ✓ Thank you! Your enquiry has been sent. I'll be in touch soon.
                 </div>
                 <div class="error-message" id="contact-network-error" style="display:none; margin-top:1rem;">
-                    Something went wrong. Please try again or email us directly.
+                    Something went wrong. Please try again, or contact me on <a href="https://www.linkedin.com/in/joannamsullivan" target="_blank" rel="noopener" class="plain-link">LinkedIn</a> or <a href="https://instagram.com/mojomundi" target="_blank" rel="noopener" class="plain-link">Instagram</a>.
                 </div>
             </form>
         </div>
@@ -886,9 +987,17 @@
 
 
 <footer>
-    <h2 style="color: white;">MOJOMUNDI</h2>
+    <h2 style="color: white;">MOJO MUNDI</h2>
     <p style="margin: 2rem 0;">Brussels | Online | Retreats</p>
-    <p style="margin-top: 3rem; opacity: 0.8; font-size: 0.875rem;">© 2026 MOJOMUNDI | Joanna Sullivan</p>
+    <ul class="footer-social" aria-label="MOJO MUNDI on social media">
+        <li><a href="https://instagram.com/mojomundi" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+            <span>Instagram</span></a></li>
+        <li><a href="https://www.linkedin.com/in/joannamsullivan" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-3.6c0-1.4 1-2.4 2.3-2.4s2.2 1 2.2 2.4v3.6M11.5 10.5v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>LinkedIn</span></a></li>
+    </ul>
+    <p style="margin-top: 2.5rem; opacity: 0.8; font-size: 0.875rem;">© 2026 MOJO MUNDI | Joanna Sullivan</p>
 </footer>
 
 <script src="main.js"></script>
@@ -897,7 +1006,7 @@
 <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; align-items:center; justify-content:center;">
     <button onclick="closeLightbox()" style="position:absolute; top:1.2rem; right:1.5rem; background:none; border:none; color:white; font-size:2rem; cursor:pointer; line-height:1; opacity:0.7;">&times;</button>
     <button onclick="lightboxPrev(event)" style="position:absolute; left:1rem; background:none; border:none; color:white; font-size:2.5rem; cursor:pointer; padding:1rem; opacity:0.7; line-height:1;">&#8249;</button>
-    <img id="lightbox-img" src="" alt="Ibiza" style="max-width:90vw; max-height:90vh; border-radius:8px; object-fit:contain;">
+    <img id="lightbox-img" src="" alt="" style="max-width:90vw; max-height:90vh; border-radius:8px; object-fit:contain;">
     <button onclick="lightboxNext(event)" style="position:absolute; right:1rem; background:none; border:none; color:white; font-size:2.5rem; cursor:pointer; padding:1rem; opacity:0.7; line-height:1;">&#8250;</button>
     <p id="lightbox-counter" style="position:absolute; bottom:1.2rem; left:50%; transform:translateX(-50%); color:white; opacity:0.5; font-family:'Jost',system-ui,sans-serif; font-size:0.875rem; letter-spacing:2px; margin:0;"></p>
 </div>
