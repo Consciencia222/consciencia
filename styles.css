@@ -3734,3 +3734,27 @@ nav ul a:hover { color: var(--grape-hover); }
     .hero-home-portrait .hero-home-frame { max-width: 290px; margin: 0 auto; }
     .hero-home-portrait .hero-home-frame img.hero-home-cutout { height: 100%; min-height: 0; }
 }
+
+/* ============================================
+   HOME HERO: large outdoor portrait, no panel.
+   Fills the portrait column at full height, as
+   the original hero photo did.
+   ============================================ */
+.hero-home-portrait img.hero-home-photo {
+    width: 100%;
+    max-width: 460px;
+    height: min(78vh, 680px);
+    min-height: 460px;
+    object-fit: cover;
+    object-position: 78% top;
+    display: block;
+}
+@media (max-width: 900px) {
+    .hero-home-portrait { justify-content: center; }
+    .hero-home-portrait img.hero-home-photo {
+        max-width: 480px;
+        height: min(110vw, 560px);
+        min-height: 360px;
+        margin: 0 auto;
+    }
+}
