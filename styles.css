@@ -3708,3 +3708,29 @@ nav ul a,
 nav ul a.nav-active,
 nav ul a:visited { color: var(--grape); }
 nav ul a:hover { color: var(--grape-hover); }
+
+/* ============================================
+   HOME HERO: portrait in a pale grape frame
+   Cut-out photo (head to hands) on a borderless
+   portrait-shaped panel, with space above the head.
+   ============================================ */
+.hero-home-portrait .hero-home-frame {
+    width: 100%;
+    max-width: 323px;
+    aspect-ratio: 1100 / 1508;
+    background: #F2E8F1; /* pale grape, as in the Method spiral */
+    overflow: hidden;
+}
+.hero-home-portrait .hero-home-frame img.hero-home-cutout {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    filter: none;
+}
+@media (max-width: 900px) {
+    .hero-home-portrait { justify-content: center; }
+    .hero-home-portrait .hero-home-frame { max-width: 250px; margin: 0 auto; }
+    .hero-home-portrait .hero-home-frame img.hero-home-cutout { height: 100%; min-height: 0; }
+}
